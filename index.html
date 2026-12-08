@@ -318,7 +318,7 @@
   .dlg-actions{display:flex;gap:8px;flex-shrink:0;}
   .dlg-share{display:flex;align-items:center;justify-content:center;}
   .dlg-toast{margin-inline-start:10px;color:var(--teal-text);font-weight:600;}
-  .dlg-close,.dlg-share{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;font-size:14px;line-height:1;}
+  .dlg-close,.dlg-share{flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;font-size:14px;line-height:1;}
   .dlg-close:hover,.dlg-share:hover{background:var(--mint);color:var(--head);}
   .dlg-sub{padding:0 22px 8px;color:var(--ink-3);font-size:13px;}
   #dlgItems{padding:0 22px 14px;overflow:auto;max-height:48vh;}
@@ -368,6 +368,58 @@
   :root[data-theme="dark"] .voices-list{background-image:radial-gradient(rgba(94,234,212,.08) 1.2px,transparent 1.3px);}
   :root[data-theme="dark"] .voice{box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -16px rgba(0,0,0,.7);}
   :root[data-theme="dark"] .skel,:root[data-theme="dark"] .skel-cover,:root[data-theme="dark"] .skel-line{background:#22324b;}
+
+  /* Trust: free sample, reviewer, error reports */
+  .free-tag{margin-inline-start:8px;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal-text);white-space:nowrap;}
+  .comp-free{background:#d1fae5;color:#065f46;}
+  :root[data-theme="dark"] .comp-free{background:#064e3b;color:#6ee7b7;}
+  .trust{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px;font-size:12.5px;color:var(--ink-3);}
+  .trust span{display:inline-flex;align-items:center;gap:5px;}
+  .trust svg{width:14px;height:14px;color:var(--teal-text);flex-shrink:0;}
+  .dlg-trust{padding:0 22px 6px;}
+  .dlg-trust:empty{display:none;}
+  .dlg-trust .trust{margin-top:0;}
+  .dlg-report{padding:2px 22px 12px;border-top:1px solid var(--line);}
+  .report-toggle{padding:10px 0;background:none;border:none;color:var(--ink-2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+  .report-toggle:hover{color:var(--head);}
+  #reportForm{display:grid;gap:10px;margin-top:2px;}
+  .rp-l{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink-2);}
+  .rp-l select,.rp-l textarea,.rp-l input{font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;}
+  .rp-l textarea{resize:vertical;min-height:84px;line-height:1.8;}
+  .rp-l select:focus,.rp-l textarea:focus,.rp-l input:focus{outline:none;border-color:var(--teal);background:var(--surface);}
+  .rp-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .rp-actions button{border:none;cursor:pointer;font-family:inherit;min-height:42px;}
+  .rp-actions button:disabled{opacity:.6;cursor:default;}
+  #rpStatus{font-size:13px;color:var(--ink-2);}
+  #rpStatus.ok{color:var(--teal-text);font-weight:600;}
+  #rpStatus.bad{color:var(--danger-text);}
+  .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);opacity:0;pointer-events:none;}
+
+  /* On-site checkout */
+  button.btn-buy{border:none;cursor:pointer;font-family:inherit;font-size:14px;}
+  button.btn-buy:disabled{cursor:default;}
+  .have-code{text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+  .sub-body{padding:6px 22px 20px;display:grid;gap:14px;}
+  .sub-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--mint);color:var(--ink);}
+  .sub-price b{font-family:var(--font-display);font-size:26px;color:var(--head);}
+  .sub-price s{color:var(--ink-3);font-size:15px;}
+  .sub-price .pct{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--amber);color:#fff;}
+  .sub-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+  .sub-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.85;font-size:14.5px;}
+  .sub-steps .n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:3px;}
+  .sub-steps small{display:block;color:var(--ink-2);font-size:12.5px;line-height:1.75;}
+  .sub-num{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;}
+  .sub-num span{font-family:var(--font-display);font-size:20px;letter-spacing:.5px;direction:ltr;}
+  .copy-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;min-height:36px;border-radius:8px;cursor:pointer;}
+  .copy-btn:hover{border-color:var(--teal);color:var(--head);}
+  .sub-form{display:grid;gap:10px;}
+  .sub-form input[type=file]{padding:8px;font-size:13px;}
+  .sub-note{font-size:12.5px;color:var(--ink-2);line-height:1.8;}
+  .sub-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+  .sub-done{padding:16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);line-height:1.95;font-size:14.5px;}
+  .sub-done strong{color:var(--teal-text);}
+  .sub-done .rp-actions{margin-top:12px;}
+  .sub-last{font-size:13px;color:var(--ink-2);}
 
   /* Footer */
   footer{background:var(--teal-900);color:#8fbcb5;margin-top:84px;}
@@ -565,8 +617,48 @@
 <dialog id="contentDialog" aria-labelledby="dlgTitle">
   <div class="dlg-head"><h3 id="dlgTitle"></h3><div class="dlg-actions"><button type="button" class="dlg-share" aria-label="مشاركة الرابط" title="مشاركة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button type="button" class="dlg-close" aria-label="إغلاق">✕</button></div></div>
   <div class="dlg-sub"><span id="dlgSub"></span><span class="dlg-toast" id="dlgToast" hidden>تم نسخ الرابط</span></div>
+  <div class="dlg-trust" id="dlgTrust"></div>
   <ul class="items" id="dlgItems"></ul>
+  <div class="dlg-report">
+    <button type="button" class="report-toggle" id="reportToggle" aria-expanded="false" aria-controls="reportForm">لقيت خطأ في المادة؟ بلّغنا</button>
+    <div id="reportForm" hidden>
+      <label class="rp-l">المحاضرة (اختياري)<select id="rpLecture"></select></label>
+      <label class="rp-l">وصف الخطأ<textarea id="rpMessage" maxlength="600" placeholder="مثال: في الصفحة 3 معلومة غلط عن…"></textarea></label>
+      <label class="rp-l">يوزر تيليجرام للتواصل (اختياري)<input id="rpContact" maxlength="64" dir="ltr" placeholder="@username" autocomplete="off"></label>
+      <input type="text" id="rpWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="rp-actions"><button type="button" id="rpSend" class="btn-buy">إرسال البلاغ</button><span id="rpStatus" role="status"></span></div>
+    </div>
+  </div>
   <div class="dlg-foot" id="dlgFoot"></div>
+</dialog>
+
+<dialog id="subDialog" aria-labelledby="subTitle">
+  <div class="dlg-head"><h3 id="subTitle"></h3><div class="dlg-actions"><button type="button" class="dlg-close" id="subClose" aria-label="إغلاق">✕</button></div></div>
+  <div class="sub-body">
+    <div class="sub-price" id="subPrice"></div>
+    <ol class="sub-steps">
+      <li><span class="n">1</span><div><b>ادفع المبلغ</b> عبر <span id="subMethods"></span>
+        <div class="sub-num"><span id="subNumber"></span><button type="button" class="copy-btn" id="subCopy">نسخ الرقم</button></div></div></li>
+      <li><span class="n">2</span><div><b>خطوة ضرورية:</b> افتح <a class="have-code" id="subBot" target="_blank" rel="noopener"></a> وابعت <bdi dir="ltr">/start</bdi>
+        <small>البوت هو اللي بيبعتلك كود التفعيل. من غير الخطوة دي الكود مش هيوصلك حتى بعد الدفع.</small></div></li>
+      <li><span class="n">3</span><div><b>ارفع صورة الإيصال</b> واكتب بياناتك:</div></li>
+    </ol>
+    <div class="sub-form" id="subForm">
+      <label class="rp-l">الاسم بالكامل<input id="subName" maxlength="100" autocomplete="name"></label>
+      <label class="rp-l">يوزر تيليجرام<input id="subTelegram" maxlength="64" dir="ltr" placeholder="@username" autocomplete="off"></label>
+      <label class="rp-l">صورة الإيصال<input type="file" id="subReceipt" accept="image/*"></label>
+      <input type="text" id="subWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="rp-actions"><button type="button" id="subSend" class="btn-buy">إرسال الطلب</button><span id="subStatus" role="status"></span></div>
+    </div>
+    <div class="sub-done" id="subDone" hidden>
+      <strong>تم إرسال طلبك بنجاح.</strong><br>
+      هنراجع الإيصال، ويوصلك كود التفعيل على تيليجرام خلال دقائق بإذن الله.<br>
+      <strong>تابع محادثتك مع <span id="subBot2"></span> على تيليجرام.</strong>
+      <div class="rp-actions"><a class="btn-buy" id="subOpen" target="_blank" rel="noopener" hidden>افتح المذكرة وادخل الكود</a><button type="button" class="copy-btn" id="subDoneClose">تم</button></div>
+    </div>
+    <div class="sub-last">4. هيوصلك كود التفعيل على تيليجرام خلال دقائق.</div>
+    <div class="sub-note" id="subPackage"></div>
+  </div>
 </dialog>
 
 <script type="module">
@@ -632,6 +724,9 @@ function imgUrl(u){
   u = String(u || '').trim();
   return /^https?:\/\//i.test(u) ? u : '';
 }
+// Payment details shown in the on-site checkout (same ones the lecture files show)
+const PAYMENT = { number: '01036119186', methods: 'Vodafone Cash أو InstaPay', bot: 'FullmarkEg_bot', contact: 'https://t.me/m84564694' };
+
 // Latin words inside Arabic text are isolated so brackets and spacing stay correct
 function mx(raw){
   raw = String(raw == null ? '' : raw);
@@ -819,11 +914,12 @@ function cnt(n, one, two, few, many){
 function itemsHtml(list, numbered){
   return list.map((x, i) => {
     const name = mx(typeof x === 'string' ? x : x.name);
+    const tag = (typeof x !== 'string' && x.free === true) ? '<span class="free-tag">عينة مجانية</span>' : '';
     const link = typeof x === 'string' ? '' : safeUrl(x.link);
     const num = numbered ? `<span class="n">${String(i + 1).padStart(2, '0')}</span>` : '';
     return link
-      ? `<li><a class="it" href="${esc(link)}" target="_blank" rel="noopener">${num}<span class="t">${name}</span><span class="go">فتح</span></a></li>`
-      : `<li><div class="it off">${num}<span class="t">${name}</span><span class="go">قريباً</span></div></li>`;
+      ? `<li><a class="it" href="${esc(link)}" target="_blank" rel="noopener">${num}<span class="t">${name}${tag}</span><span class="go">فتح</span></a></li>`
+      : `<li><div class="it off">${num}<span class="t">${name}${tag}</span><span class="go">قريباً</span></div></li>`;
   }).join('');
 }
 
@@ -881,9 +977,23 @@ const COMP_DEFS = [
   { k: 'points', label: 'نقاط أساسية', re: /نقاط|ملخص|تلخيص/ },
   { k: 'qs', label: 'بنك أسئلة', re: /بنك|أسئلة|اسئلة|سؤال|اختبار/ }
 ];
-function compsHtml(desc){
+function compsHtml(desc, hasFree){
   const list = COMP_DEFS.filter(c => c.re.test(String(desc || '')));
-  return list.length ? `<div class="comps">${list.map(c => `<span class="comp comp-${c.k}">${c.label}</span>`).join('')}</div>` : '';
+  const chips = list.map(c => `<span class="comp comp-${c.k}">${c.label}</span>`).join('') + (hasFree ? '<span class="comp comp-free">عينة مجانية</span>' : '');
+  return chips ? `<div class="comps">${chips}</div>` : '';
+}
+const SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function fmtMonth(iso){
+  try{ return new Date(iso + 'T12:00:00').toLocaleDateString('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' }); }catch(e){ return ''; }
+}
+// Shown only when the admin filled them in: never a claim that was not made
+function trustHtml(p){
+  const parts = [];
+  if(p.reviewedBy) parts.push(`<span>${SHIELD}راجعها ${mx(p.reviewedBy)}</span>`);
+  const m = p.contentUpdated ? fmtMonth(p.contentUpdated) : '';
+  if(m) parts.push(`<span>${CLOCK}آخر تحديث ${esc(m)}</span>`);
+  return parts.length ? `<div class="trust">${parts.join('')}</div>` : '';
 }
 function descIsOnlyBadges(desc){
   return String(desc || '').replace(/المحتوى|المحتوي|شرح كامل|شرح|خريطة ذهنية|نقاط أساسية|بنك أسئلة|أسئلة|اسئلة/g, '').replace(/[+•·،,\-–—\/\s]/g, '') === '';
@@ -894,14 +1004,14 @@ function buildSubject(s){
   const isReview = s.type === 'review';
   const live = lec.length > 0;
   const href = safeUrl(s.link);
-  const canBuy = live && !!href;
+  const canBuy = live && Number(s.price) > 0;
 
   const count = isReview
     ? cnt(lec.length, 'ملف واحد', 'ملفان', 'ملفات', 'ملف')
     : cnt(lec.length, 'محاضرة واحدة', 'محاضرتان', 'محاضرات', 'محاضرة');
   const o = offer(s);
   const price = priceHtml(s);
-  const noteBase = !live ? '' : (href ? '<div class="pay-note">الدفع عبر فودافون كاش</div>' : '<div class="pay-note">الدفع يفتح قريباً</div>');
+  const noteBase = !canBuy ? '' : '<div class="pay-note">الدفع عبر فودافون كاش أو إنستا باي' + (href ? ' · <a class="have-code" href="' + esc(href) + '" target="_blank" rel="noopener">عندي كود</a>' : '') + '</div>';
 
   const note = (live && o && o.until ? `<div class="pay-note deal-note">ينتهي العرض ${esc(fmtDate(o.until))}</div>` : '') + noteBase;
   const el = document.createElement('article');
@@ -915,18 +1025,21 @@ function buildSubject(s){
     <span class="c-ic">${isReview ? ICON_CHECK : ICON_BOOK}</span>
     <h3 class="s-title">${mx(s.name)}</h3>
     ${s.description && !descIsOnlyBadges(s.description) ? `<p class="s-desc">${mx(s.description)}</p>` : ''}
-    ${compsHtml(s.description)}
+    ${compsHtml(s.description, lec.some(l => l && l.free === true))}
+    ${trustHtml(s)}
     <div class="c-bottom">
       ${live ? `<div class="c-meta"><span>${count}</span><button type="button" class="s-toggle" aria-haspopup="dialog">عرض المحتوى</button></div>` : ''}
       <div class="s-buy">
         ${price}
-        <a class="btn-buy ${canBuy ? '' : 'off'}" href="${canBuy ? esc(href) : '#'}"${canBuy ? '' : ' aria-disabled="true" tabindex="-1"'}>${canBuy ? 'اشتراك' : 'قريباً'}</a>
+        <button type="button" class="btn-buy ${canBuy ? '' : 'off'}" data-sub${canBuy ? '' : ' disabled aria-disabled="true"'}>${canBuy ? 'اشتراك' : 'قريباً'}</button>
         ${note}
       </div>
     </div>`;
 
   const toggle = el.querySelector('.s-toggle');
   if(toggle) toggle.addEventListener('click', () => openContent(s));
+  const subBtn = el.querySelector('[data-sub]');
+  if(subBtn && canBuy) subBtn.addEventListener('click', () => openSubscribe(s));
   const cimg = el.querySelector('.cover-img');
   if(cimg) cimg.addEventListener('error', () => cimg.remove());
   return el;
@@ -953,15 +1066,178 @@ dlg.querySelector('.dlg-share').addEventListener('click', async () => {
   }catch(e){}
 });
 
+/* ---------- On-site checkout: same steps and same paymentRequests payload as the lecture files ---------- */
+const subDlg = document.getElementById('subDialog');
+let currentSub = null;
+const subStatus = document.getElementById('subStatus');
+function amountDue(p){
+  const o = offer(p);
+  return o ? { now: o.now, was: o.was, pct: o.pct } : { now: Number(p.price), was: 0, pct: 0 };
+}
+function openSubscribe(p){
+  currentSub = p;
+  const a = amountDue(p);
+  document.getElementById('subTitle').innerHTML = 'اشتراك في ' + mx(p.name);
+  document.getElementById('subPrice').innerHTML = 'المبلغ المطلوب: ' + (a.was ? `<s>${esc(a.was)}</s>` : '') + `<b>${esc(a.now)} جنيه</b>` + (a.pct ? `<span class="pct">خصم ${a.pct}%</span>` : '');
+  document.getElementById('subMethods').textContent = PAYMENT.methods;
+  document.getElementById('subNumber').textContent = PAYMENT.number;
+  const botText = '@' + PAYMENT.bot;
+  const bot = document.getElementById('subBot');
+  bot.href = 'https://t.me/' + PAYMENT.bot; bot.textContent = botText;
+  document.getElementById('subBot2').textContent = botText;
+  document.getElementById('subPackage').innerHTML = 'فيه سعر خاص لو اشتركت في المواد الأساسية الخمس معاً بدل كل مادة لوحدها. <a href="' + esc(PAYMENT.contact) + '" target="_blank" rel="noopener">كلّمنا على تيليجرام</a>';
+  ['subName', 'subTelegram', 'subWebsite'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('subReceipt').value = '';
+  subStatus.textContent = ''; subStatus.className = '';
+  document.getElementById('subForm').hidden = false;
+  document.getElementById('subDone').hidden = true;
+  document.getElementById('subSend').disabled = false;
+  document.getElementById('subCopy').textContent = 'نسخ الرقم';
+  subDlg.showModal();
+}
+document.getElementById('subClose').addEventListener('click', () => subDlg.close());
+document.getElementById('subDoneClose').addEventListener('click', () => subDlg.close());
+subDlg.addEventListener('click', e => { if(e.target === subDlg) subDlg.close(); });
+document.getElementById('subCopy').addEventListener('click', async () => {
+  const btn = document.getElementById('subCopy');
+  try{ await navigator.clipboard.writeText(PAYMENT.number); btn.textContent = 'تم النسخ ✓'; }
+  catch(e){ btn.textContent = PAYMENT.number; }
+  setTimeout(() => { btn.textContent = 'نسخ الرقم'; }, 2200);
+});
+
+// Receipt photo -> JPEG, max 800px, kept under the size the database accepts
+function compressReceipt(file){
+  return new Promise((resolve, reject) => {
+    if(!/^image\//.test(file.type)) return reject(new Error('not-image'));
+    if(file.size > 25 * 1024 * 1024) return reject(new Error('too-big'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try{
+        let max = 800, q = 0.75, out = '';
+        for(let attempt = 0; attempt < 4; attempt++){
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if(w > max || h > max){ if(w > h){ h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+          out = c.toDataURL('image/jpeg', q);
+          if(out.length <= 850000) break;
+          q -= 0.12; max = Math.round(max * 0.8);
+        }
+        URL.revokeObjectURL(url);
+        if(out.length > 900000) return reject(new Error('too-big'));
+        resolve(out);
+      }catch(e){ reject(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad-image')); };
+    img.src = url;
+  });
+}
+function showSubDone(){
+  document.getElementById('subForm').hidden = true;
+  document.getElementById('subDone').hidden = false;
+  const open = document.getElementById('subOpen');
+  const link = currentSub ? safeUrl(currentSub.link) : '';
+  open.hidden = !link;
+  if(link) open.href = link;
+}
+document.getElementById('subSend').addEventListener('click', async () => {
+  const say = (t, cls) => { subStatus.textContent = t; subStatus.className = cls || ''; };
+  if(!currentSub) return;
+  const name = document.getElementById('subName').value.trim();
+  const tg = document.getElementById('subTelegram').value.trim();
+  const file = document.getElementById('subReceipt').files[0];
+  if(!name){ say('اكتب اسمك الكامل.', 'bad'); return; }
+  if(!tg){ say('اكتب يوزر تيليجرام عشان يوصلك الكود.', 'bad'); return; }
+  if(!file){ say('ارفع صورة الإيصال.', 'bad'); return; }
+  if(document.getElementById('subWebsite').value){ showSubDone(); return; }       // hidden field filled = a bot
+  const key = 'fm_sub_' + currentSub.id;
+  let last = 0; try{ last = Number(localStorage.getItem(key)) || 0; }catch(e){}
+  if(Date.now() - last < 10 * 60 * 1000){ say('طلبك للمادة دي وصلنا من شوية. استنى كود التفعيل على تيليجرام.', 'bad'); return; }
+  const btn = document.getElementById('subSend');
+  btn.disabled = true; say('جاري تجهيز الصورة وإرسال الطلب…');
+  try{
+    const receiptUrl = await compressReceipt(file);
+    await firebaseReady;
+    await fb.addDoc(fb.collection(db, 'paymentRequests'), {
+      studentName: name.slice(0, 100),
+      telegramUsername: tg.slice(0, 64),
+      productName: String(currentSub.name || '').slice(0, 120),
+      productId: String(currentSub.id || '').slice(0, 100),
+      receiptUrl,
+      status: 'pending',
+      createdAt: fb.serverTimestamp()
+    });
+    try{ localStorage.setItem(key, String(Date.now())); }catch(e){}
+    say('');
+    showSubDone();
+  }catch(err){
+    console.error('subscribe failed', err);
+    const m = err && err.message;
+    say(m === 'not-image' ? 'الملف لازم يكون صورة (JPG أو PNG).'
+      : m === 'bad-image' ? 'مش قادرين نقرأ الصورة دي. جرّب لقطة شاشة للإيصال.'
+      : m === 'too-big' ? 'الصورة كبيرة قوي، صغّرها وجرّب تاني.'
+      : 'حصل خطأ أثناء الإرسال — حاول تاني.', 'bad');
+    btn.disabled = false;
+  }
+});
+
+let currentSubject = null;
+const rpToggle = document.getElementById('reportToggle');
+const rpForm = document.getElementById('reportForm');
+const rpStatus = document.getElementById('rpStatus');
+rpToggle.addEventListener('click', () => {
+  const open = rpForm.hidden;
+  rpForm.hidden = !open;
+  rpToggle.setAttribute('aria-expanded', String(open));
+  if(open) document.getElementById('rpMessage').focus();
+});
+function resetReport(subject){
+  rpForm.hidden = true;
+  rpToggle.setAttribute('aria-expanded', 'false');
+  ['rpMessage', 'rpContact', 'rpWebsite'].forEach(id => { document.getElementById(id).value = ''; });
+  rpStatus.textContent = ''; rpStatus.className = '';
+  document.getElementById('rpLecture').innerHTML = '<option value="">المادة بشكل عام</option>' +
+    arr(subject.lectures).map(l => `<option>${esc(typeof l === 'string' ? l : l.name)}</option>`).join('');
+}
+document.getElementById('rpSend').addEventListener('click', async () => {
+  const say = (t, cls) => { rpStatus.textContent = t; rpStatus.className = cls || ''; };
+  const msg = document.getElementById('rpMessage').value.trim();
+  if(!currentSubject) return;
+  if(msg.length < 5){ say('اكتب وصف الخطأ (5 حروف على الأقل).', 'bad'); return; }
+  if(document.getElementById('rpWebsite').value){ say('وصلنا بلاغك، شكراً.', 'ok'); return; }   // hidden field filled = a bot
+  let last = 0; try{ last = Number(localStorage.getItem('fm_last_report')) || 0; }catch(e){}
+  if(Date.now() - last < 30000){ say('استنى نص دقيقة قبل بلاغ تاني.', 'bad'); return; }
+  const btn = document.getElementById('rpSend');
+  btn.disabled = true; say('جاري الإرسال…');
+  try{
+    await firebaseReady;
+    const data = { productId: String(currentSubject.id || '').slice(0, 100), message: msg.slice(0, 600), createdAt: fb.serverTimestamp() };
+    if(currentSubject.name) data.productName = String(currentSubject.name).slice(0, 120);
+    const lec = document.getElementById('rpLecture').value; if(lec) data.lecture = lec.slice(0, 160);
+    const contact = document.getElementById('rpContact').value.trim(); if(contact) data.contact = contact.slice(0, 64);
+    await fb.addDoc(fb.collection(db, 'reports'), data);
+    try{ localStorage.setItem('fm_last_report', String(Date.now())); }catch(e){}
+    say('وصلنا بلاغك، شكراً. هنراجع المادة ونصلّح لو فيه خطأ.', 'ok');
+    document.getElementById('rpMessage').value = '';
+  }catch(e){
+    console.error('report failed', e);
+    say('تعذّر الإرسال، حاول مرة تانية.', 'bad');
+  }finally{ btn.disabled = false; }
+});
+
 function openContent(s){
   const isReview = s.type === 'review';
   const href = safeUrl(s.link);
   document.getElementById('dlgTitle').innerHTML = mx(s.name);
   document.getElementById('dlgSub').textContent = isReview ? 'ملفات المراجعة' : 'قائمة المحاضرات';
   document.getElementById('dlgItems').innerHTML = itemsHtml(arr(s.lectures), !isReview);
-  document.getElementById('dlgFoot').innerHTML = href
-    ? `${priceHtml(s)}<a class="btn-buy" href="${esc(href)}">اشتراك</a>`
-    : '';
+  document.getElementById('dlgTrust').innerHTML = trustHtml(s);
+  currentSubject = s;
+  resetReport(s);
+  document.getElementById('dlgFoot').innerHTML = Number(s.price) > 0 ? `${priceHtml(s)}<button type="button" class="btn-buy" id="dlgSub">اشتراك</button>` : '';
+  const dlgSub = document.getElementById('dlgSub');
+  if(dlgSub) dlgSub.addEventListener('click', () => { dlg.close(); openSubscribe(s); });
   dlg.showModal();
   if(currentFaculty && s.id) history.replaceState(null, '', '#' + currentFaculty.id + '/' + s.id);
 }
