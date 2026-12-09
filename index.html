@@ -7,6 +7,10 @@
 <title>FullMark — مذكرات أكاديمية لطلبة الكليات الطبية</title>
 <link rel="icon" id="favicon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FullMark">
 <link rel="canonical" href="https://fullmark-4gpa.github.io/Fullmark.eg/">
 <meta name="description" content="مذكرات تفاعلية معدّة بإشراف فريق FullMark الأكاديمي لطلبة الكليات الطبية: شرح كامل، خريطة ذهنية، نقاط أساسية، وبنك أسئلة لكل مادة.">
 <meta property="og:title" content="FullMark — مذكرات أكاديمية لطلبة الكليات الطبية">
@@ -24,7 +28,16 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"FullMark","url":"https://fullmark-4gpa.github.io/Fullmark.eg/","logo":"https://fullmark-4gpa.github.io/Fullmark.eg/apple-touch-icon.png","description":"مذكرات أكاديمية لطلبة الكليات الطبية"}</script>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<noscript><style>.skel{display:none;}</style></noscript>
+<noscript><style>.skel{display:none;}
+  /* ---------- Install-as-app banner ---------- */
+  .install-bar{position:fixed;z-index:28;inset-inline:12px;bottom:12px;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(15,31,46,.22);}
+  .install-bar[hidden],#installLink[hidden],.ib-go[hidden]{display:none!important;}
+  .ib-ic{width:44px;height:44px;border-radius:10px;flex-shrink:0;border:1px solid var(--line);background:#fff;}
+  .ib-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;font-size:12.5px;line-height:1.6;color:var(--ink-2);}
+  .ib-txt b{font-size:14px;color:var(--ink);}
+  .ib-go{flex-shrink:0;padding:9px 18px;}
+  .ib-x{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;font-size:13px;}
+</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600..800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -610,9 +623,17 @@
   <div class="links">
     <a href="https://t.me/m84564694" target="_blank" rel="noopener">تواصل معنا</a>
     <a href="#about">عن المنصة</a>
+    <a href="#" id="installLink" hidden>ثبّت التطبيق</a>
   </div>
   </div>
 </footer>
+
+<div class="install-bar" id="installBar" role="dialog" aria-label="تثبيت التطبيق" hidden>
+  <img class="ib-ic" src="icon-192.png" alt="">
+  <div class="ib-txt"><b>ثبّت FullMark على جهازك</b><span id="ibHint">يفتح بضغطة من الشاشة الرئيسية زي أي تطبيق، من غير ما تدور على الرابط.</span></div>
+  <button type="button" class="btn-buy ib-go" id="ibGo">تثبيت</button>
+  <button type="button" class="ib-x" id="ibX" aria-label="إغلاق">✕</button>
+</div>
 
 <dialog id="contentDialog" aria-labelledby="dlgTitle">
   <div class="dlg-head"><h3 id="dlgTitle"></h3><div class="dlg-actions"><button type="button" class="dlg-share" aria-label="مشاركة الرابط" title="مشاركة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button type="button" class="dlg-close" aria-label="إغلاق">✕</button></div></div>
@@ -636,6 +657,7 @@
   <div class="dlg-head"><h3 id="subTitle"></h3><div class="dlg-actions"><button type="button" class="dlg-close" id="subClose" aria-label="إغلاق">✕</button></div></div>
   <div class="sub-body">
     <div class="sub-price" id="subPrice"></div>
+    <div class="sub-done" id="subPaused" hidden></div>
     <ol class="sub-steps">
       <li><span class="n">1</span><div><b>ادفع المبلغ</b> عبر <span id="subMethods"></span>
         <div class="sub-num"><span id="subNumber"></span><button type="button" class="copy-btn" id="subCopy">نسخ الرقم</button></div></div></li>
@@ -725,7 +747,26 @@ function imgUrl(u){
   return /^https?:\/\//i.test(u) ? u : '';
 }
 // Payment details shown in the on-site checkout (same ones the lecture files show)
-const PAYMENT = { number: '01036119186', methods: 'Vodafone Cash أو InstaPay', bot: 'FullmarkEg_bot', contact: 'https://t.me/m84564694' };
+const PAYMENT = { number: '01036119186', methods: 'Vodafone Cash أو InstaPay', bot: 'FullmarkEg_bot', contact: 'https://t.me/m84564694', packageText: 'فيه سعر خاص لو اشتركت في المواد الأساسية الخمس معاً بدل كل مادة لوحدها.', paused: false, pausedMessage: 'الاشتراك متوقف مؤقتاً. حاول مرة أخرى بعد قليل أو تواصل معنا.' };
+// The values above are only the fallback. The live values come from Firestore (settings/payment),
+// which you edit from Admin > الإعدادات > بيانات الدفع, so no code change is needed.
+const paymentReady = (async () => {
+  try{
+    await firebaseReady;
+    const snap = await fb.getDoc(fb.doc(db, 'settings', 'payment'));
+    if(!snap.exists()) return;
+    const d = snap.data() || {};
+    const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+    if(str(d.number, 60)) PAYMENT.number = str(d.number, 60);
+    if(str(d.methods, 80)) PAYMENT.methods = str(d.methods, 80);
+    const bot = str(d.bot, 64).replace(/^@/, '');
+    if(/^[A-Za-z0-9_]{3,64}$/.test(bot)) PAYMENT.bot = bot;
+    if(/^https?:\/\//i.test(str(d.contact, 300))) PAYMENT.contact = str(d.contact, 300);
+    if(typeof d.packageText === 'string') PAYMENT.packageText = str(d.packageText, 300);
+    PAYMENT.paused = d.paused === true;
+    if(str(d.pausedMessage, 200)) PAYMENT.pausedMessage = str(d.pausedMessage, 200);
+  }catch(e){ console.warn('FullMark payment settings unavailable, using defaults:', e.message); }
+})();
 
 // Latin words inside Arabic text are isolated so brackets and spacing stay correct
 function mx(raw){
@@ -1011,7 +1052,7 @@ function buildSubject(s){
     : cnt(lec.length, 'محاضرة واحدة', 'محاضرتان', 'محاضرات', 'محاضرة');
   const o = offer(s);
   const price = priceHtml(s);
-  const noteBase = !canBuy ? '' : '<div class="pay-note">الدفع عبر فودافون كاش أو إنستا باي' + (href ? ' · <a class="have-code" href="' + esc(href) + '" target="_blank" rel="noopener">عندي كود</a>' : '') + '</div>';
+  const noteBase = !canBuy ? '' : '<div class="pay-note">الدفع عبر ' + esc(PAYMENT.methods) + (href ? ' · <a class="have-code" href="' + esc(href) + '" target="_blank" rel="noopener">عندي كود</a>' : '') + '</div>';
 
   const note = (live && o && o.until ? `<div class="pay-note deal-note">ينتهي العرض ${esc(fmtDate(o.until))}</div>` : '') + noteBase;
   const el = document.createElement('article');
@@ -1085,7 +1126,7 @@ function openSubscribe(p){
   const bot = document.getElementById('subBot');
   bot.href = 'https://t.me/' + PAYMENT.bot; bot.textContent = botText;
   document.getElementById('subBot2').textContent = botText;
-  document.getElementById('subPackage').innerHTML = 'فيه سعر خاص لو اشتركت في المواد الأساسية الخمس معاً بدل كل مادة لوحدها. <a href="' + esc(PAYMENT.contact) + '" target="_blank" rel="noopener">كلّمنا على تيليجرام</a>';
+  document.getElementById('subPackage').innerHTML = (PAYMENT.packageText ? esc(PAYMENT.packageText) + ' ' : '') + '<a href="' + esc(PAYMENT.contact) + '" target="_blank" rel="noopener">' + (/wa\.me|whatsapp/i.test(PAYMENT.contact) ? 'كلّمنا على واتساب' : /t\.me|telegram/i.test(PAYMENT.contact) ? 'كلّمنا على تيليجرام' : 'تواصل معنا') + '</a>';
   ['subName', 'subTelegram', 'subWebsite'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('subReceipt').value = '';
   subStatus.textContent = ''; subStatus.className = '';
@@ -1093,6 +1134,13 @@ function openSubscribe(p){
   document.getElementById('subDone').hidden = true;
   document.getElementById('subSend').disabled = false;
   document.getElementById('subCopy').textContent = 'نسخ الرقم';
+  const paused = PAYMENT.paused === true;
+  const pausedBox = document.getElementById('subPaused');
+  pausedBox.hidden = !paused;
+  pausedBox.textContent = paused ? PAYMENT.pausedMessage : '';
+  ['subPrice', 'subForm'].forEach(id => { document.getElementById(id).style.display = paused ? 'none' : ''; });
+  subDlg.querySelector('.sub-steps').style.display = paused ? 'none' : '';
+  subDlg.querySelector('.sub-last').style.display = paused ? 'none' : '';
   subDlg.showModal();
 }
 document.getElementById('subClose').addEventListener('click', () => subDlg.close());
@@ -1142,6 +1190,7 @@ function showSubDone(){
   if(link) open.href = link;
 }
 document.getElementById('subSend').addEventListener('click', async () => {
+  if(PAYMENT.paused === true) return;
   const say = (t, cls) => { subStatus.textContent = t; subStatus.className = cls || ''; };
   if(!currentSub) return;
   const name = document.getElementById('subName').value.trim();
@@ -1532,6 +1581,7 @@ function paint(){
 
 async function init(){
   // Repeat visitors see the last known catalog instantly, then it refreshes quietly
+  const payBefore = JSON.stringify(PAYMENT);
   const cached = readCache();
   let painted = false;
   let before = '';
@@ -1561,16 +1611,63 @@ async function init(){
     if(!painted) batchGrid.innerHTML = '<div class="empty-note">تعذّر تحميل المستويات الدراسية حالياً. حدّث الصفحة وحاول مرة أخرى.</div>';
     return;
   }
+  await paymentReady;
+  const payChanged = JSON.stringify(PAYMENT) !== payBefore;
   if(isDemo) ALL_PRODUCTS = DEMO_PRODUCTS;
   else if(fresh) ALL_PRODUCTS = fresh;
   NOTICES = freshNotices || [];
   if(!isDemo) writeCache();
   else { try{ localStorage.removeItem(CACHE_KEY); }catch(e){} }
   const after = JSON.stringify({ f: FACULTIES, p: ALL_PRODUCTS, n: NOTICES });
-  if(!painted || after !== before){
+  if(!painted || after !== before || payChanged){
     Object.keys(productsCache).forEach(k => delete productsCache[k]);
     paint();
   }
+}
+/* ---------- Install as an app: prompt on first visits, never when already installed ---------- */
+(function(){
+  const bar = document.getElementById('installBar');
+  const go = document.getElementById('ibGo');
+  const hint = document.getElementById('ibHint');
+  const link = document.getElementById('installLink');
+  const KEY = 'fm_install_dismissed';
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const dismissedRecently = () => { try{ return Date.now() - Number(localStorage.getItem(KEY) || 0) < 7 * 864e5; }catch(e){ return false; } };
+  const remember = () => { try{ localStorage.setItem(KEY, String(Date.now())); }catch(e){} };
+  let deferred = null;
+  if(isStandalone()) return;
+  function showBar(force){ if(isStandalone()) return; if(!force && dismissedRecently()) return; bar.hidden = false; }
+  function hideAll(){ bar.hidden = true; if(link) link.hidden = true; }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); deferred = e;
+    if(link) link.hidden = false;
+    setTimeout(() => showBar(false), 4000);
+  });
+  window.addEventListener('appinstalled', () => { deferred = null; hideAll(); });
+  async function install(){
+    if(!deferred) return;
+    bar.hidden = true;
+    try{
+      deferred.prompt();
+      const choice = await deferred.userChoice;
+      if(choice && choice.outcome === 'accepted') hideAll(); else remember();
+    }catch(e){ remember(); }
+    deferred = null;
+  }
+  go.addEventListener('click', install);
+  document.getElementById('ibX').addEventListener('click', () => { bar.hidden = true; remember(); });
+  if(link) link.addEventListener('click', e => { e.preventDefault(); if(deferred) install(); else showBar(true); });
+  if(isIOS){
+    // iOS has no install button for websites: show the manual steps instead
+    go.hidden = true;
+    hint.textContent = 'من زر المشاركة في سفاري اختار «إضافة إلى الشاشة الرئيسية».';
+    if(link) link.hidden = false;
+    setTimeout(() => showBar(false), 6000);
+  }
+})();
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(err => console.warn('sw register failed', err)); });
 }
 init();
 </script>
