@@ -28,16 +28,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"FullMark","url":"https://fullmark-4gpa.github.io/Fullmark.eg/","logo":"https://fullmark-4gpa.github.io/Fullmark.eg/apple-touch-icon.png","description":"مذكرات أكاديمية لطلبة الكليات الطبية"}</script>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<noscript><style>.skel{display:none;}
-  /* ---------- Install-as-app banner ---------- */
-  .install-bar{position:fixed;z-index:28;inset-inline:12px;bottom:12px;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(15,31,46,.22);}
-  .install-bar[hidden],#installLink[hidden],.ib-go[hidden]{display:none!important;}
-  .ib-ic{width:44px;height:44px;border-radius:10px;flex-shrink:0;border:1px solid var(--line);background:#fff;}
-  .ib-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;font-size:12.5px;line-height:1.6;color:var(--ink-2);}
-  .ib-txt b{font-size:14px;color:var(--ink);}
-  .ib-go{flex-shrink:0;padding:9px 18px;}
-  .ib-x{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;font-size:13px;}
-</style></noscript>
+<noscript><style>.skel{display:none;}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600..800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -478,6 +469,15 @@
     .rv{opacity:1;transform:none;}
     .ecg .pulse{opacity:0;}
   }
+
+  /* ---------- Install-as-app banner ---------- */
+  .install-bar{position:fixed;z-index:28;inset-inline:12px;bottom:12px;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(15,31,46,.22);}
+  .install-bar[hidden],#installLink[hidden],.ib-go[hidden]{display:none!important;}
+  .ib-ic{width:44px;height:44px;border-radius:10px;flex-shrink:0;border:1px solid var(--line);background:#fff;}
+  .ib-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;font-size:12.5px;line-height:1.6;color:var(--ink-2);}
+  .ib-txt b{font-size:14px;color:var(--ink);}
+  .ib-go{flex-shrink:0;padding:9px 18px;}
+  .ib-x{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;font-size:13px;}
 </style>
 </head>
 <body>
@@ -1642,7 +1642,7 @@ async function init(){
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); deferred = e;
     if(link) link.hidden = false;
-    setTimeout(() => showBar(false), 4000);
+    setTimeout(() => showBar(false), 2500);
   });
   window.addEventListener('appinstalled', () => { deferred = null; hideAll(); });
   async function install(){
