@@ -661,24 +661,24 @@
     <ol class="sub-steps">
       <li><span class="n">1</span><div><b>ادفع المبلغ</b> عبر <span id="subMethods"></span>
         <div class="sub-num"><span id="subNumber"></span><button type="button" class="copy-btn" id="subCopy">نسخ الرقم</button></div></div></li>
-      <li><span class="n">2</span><div><b>خطوة ضرورية:</b> افتح <a class="have-code" id="subBot" target="_blank" rel="noopener"></a> وابعت <bdi dir="ltr">/start</bdi>
-        <small>البوت هو اللي بيبعتلك كود التفعيل. من غير الخطوة دي الكود مش هيوصلك حتى بعد الدفع.</small></div></li>
+      <li><span class="n">2</span><div><b>خطوة ضرورية:</b> اكتب <b>رقم واتساب</b> بتاعك في الخانة اللي تحت.
+        <small>هيوصلك كود التفعيل على الرقم ده بعد مراجعة الإيصال، فتأكد إنه صحيح وعليه واتساب.</small><a id="subBot" hidden></a></div></li>
       <li><span class="n">3</span><div><b>ارفع صورة الإيصال</b> واكتب بياناتك:</div></li>
     </ol>
     <div class="sub-form" id="subForm">
       <label class="rp-l">الاسم بالكامل<input id="subName" maxlength="100" autocomplete="name"></label>
-      <label class="rp-l">يوزر تيليجرام<input id="subTelegram" maxlength="64" dir="ltr" placeholder="@username" autocomplete="off"></label>
+      <label class="rp-l">رقم واتساب (هيوصلك عليه الكود)<input id="subPhone" type="tel" inputmode="tel" maxlength="20" dir="ltr" placeholder="01012345678" autocomplete="tel"></label>
       <label class="rp-l">صورة الإيصال<input type="file" id="subReceipt" accept="image/*"></label>
       <input type="text" id="subWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="rp-actions"><button type="button" id="subSend" class="btn-buy">إرسال الطلب</button><span id="subStatus" role="status"></span></div>
     </div>
     <div class="sub-done" id="subDone" hidden>
       <strong>تم إرسال طلبك بنجاح.</strong><br>
-      هنراجع الإيصال، ويوصلك كود التفعيل على تيليجرام خلال دقائق بإذن الله.<br>
-      <strong>تابع محادثتك مع <span id="subBot2"></span> على تيليجرام.</strong>
+      هنراجع الإيصال، ويوصلك كود التفعيل على واتساب خلال دقائق بإذن الله.<br>
+      <strong>تابع رسائل واتساب على الرقم اللي كتبته.</strong><span id="subBot2" hidden></span>
       <div class="rp-actions"><a class="btn-buy" id="subOpen" target="_blank" rel="noopener" hidden>افتح المذكرة وادخل الكود</a><button type="button" class="copy-btn" id="subDoneClose">تم</button></div>
     </div>
-    <div class="sub-last">4. هيوصلك كود التفعيل على تيليجرام خلال دقائق.</div>
+    <div class="sub-last">4. هيوصلك كود التفعيل على واتساب خلال دقائق.</div>
     <div class="sub-note" id="subPackage"></div>
   </div>
 </dialog>
@@ -1127,7 +1127,7 @@ function openSubscribe(p){
   bot.href = 'https://t.me/' + PAYMENT.bot; bot.textContent = botText;
   document.getElementById('subBot2').textContent = botText;
   document.getElementById('subPackage').innerHTML = (PAYMENT.packageText ? esc(PAYMENT.packageText) + ' ' : '') + '<a href="' + esc(PAYMENT.contact) + '" target="_blank" rel="noopener">' + (/wa\.me|whatsapp/i.test(PAYMENT.contact) ? 'كلّمنا على واتساب' : /t\.me|telegram/i.test(PAYMENT.contact) ? 'كلّمنا على تيليجرام' : 'تواصل معنا') + '</a>';
-  ['subName', 'subTelegram', 'subWebsite'].forEach(id => { document.getElementById(id).value = ''; });
+  ['subName', 'subPhone', 'subWebsite'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('subReceipt').value = '';
   subStatus.textContent = ''; subStatus.className = '';
   document.getElementById('subForm').hidden = false;
@@ -1194,15 +1194,23 @@ document.getElementById('subSend').addEventListener('click', async () => {
   const say = (t, cls) => { subStatus.textContent = t; subStatus.className = cls || ''; };
   if(!currentSub) return;
   const name = document.getElementById('subName').value.trim();
-  const tg = document.getElementById('subTelegram').value.trim();
+  const phoneRaw = document.getElementById('subPhone').value.trim();
+  const phoneDigits = (() => {
+    let d = phoneRaw.replace(/[٠-٩]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[^\d]/g, '');
+    if(d.startsWith('00')) d = d.slice(2);
+    if(/^01[0125]\d{8}$/.test(d)) return '20' + d.slice(1);       // رقم مصري محلي
+    if(/^201[0125]\d{8}$/.test(d)) return d;                      // مصري بكود الدولة
+    if(d.length >= 10 && d.length <= 15 && !d.startsWith('0')) return d; // رقم دولي
+    return '';
+  })();
   const file = document.getElementById('subReceipt').files[0];
   if(!name){ say('اكتب اسمك الكامل.', 'bad'); return; }
-  if(!tg){ say('اكتب يوزر تيليجرام عشان يوصلك الكود.', 'bad'); return; }
+  if(!phoneDigits){ say('اكتب رقم واتساب صحيح (مثال: 01012345678).', 'bad'); return; }
   if(!file){ say('ارفع صورة الإيصال.', 'bad'); return; }
   if(document.getElementById('subWebsite').value){ showSubDone(); return; }       // hidden field filled = a bot
   const key = 'fm_sub_' + currentSub.id;
   let last = 0; try{ last = Number(localStorage.getItem(key)) || 0; }catch(e){}
-  if(Date.now() - last < 10 * 60 * 1000){ say('طلبك للمادة دي وصلنا من شوية. استنى كود التفعيل على تيليجرام.', 'bad'); return; }
+  if(Date.now() - last < 10 * 60 * 1000){ say('طلبك للمادة دي وصلنا من شوية. استنى كود التفعيل على واتساب.', 'bad'); return; }
   const btn = document.getElementById('subSend');
   btn.disabled = true; say('جاري تجهيز الصورة وإرسال الطلب…');
   try{
@@ -1210,7 +1218,7 @@ document.getElementById('subSend').addEventListener('click', async () => {
     await firebaseReady;
     await fb.addDoc(fb.collection(db, 'paymentRequests'), {
       studentName: name.slice(0, 100),
-      telegramUsername: tg.slice(0, 64),
+      studentPhone: phoneDigits,
       productName: String(currentSub.name || '').slice(0, 120),
       productId: String(currentSub.id || '').slice(0, 100),
       receiptUrl,
