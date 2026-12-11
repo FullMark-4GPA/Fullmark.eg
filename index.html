@@ -420,6 +420,7 @@
   .sub-form{display:grid;gap:10px;}
   .sub-form input[type=file]{padding:8px;font-size:13px;}
   .sub-note{font-size:12.5px;color:var(--ink-2);line-height:1.8;}
+  .f-privacy{flex-basis:100%;margin:10px 0 0;font-size:12px;line-height:1.8;color:var(--ink-3);}
   .sub-warn{padding:12px 14px;border-radius:12px;border:1px solid #e0a43a;background:rgba(224,164,58,.12);color:var(--ink);font-size:13px;line-height:1.85;margin-bottom:12px;}
   .sub-warn .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
   .sub-warn .copy-btn{display:inline-flex;align-items:center;text-decoration:none;}
@@ -428,34 +429,58 @@
   /* ===== منشورات FullMark ===== */
   .feed{max-width:680px;margin:48px auto 0;padding:0 20px;}
   .feed-sub{margin:-6px 0 18px;color:var(--ink-2);font-size:14px;line-height:1.8;}
-  .feed-list{display:flex;flex-direction:column;gap:16px;}
-  .post{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(10,30,50,.04);}
-  .post-head{display:flex;align-items:center;gap:12px;padding:14px 18px 4px;}
-  .post-av{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;}
-  .post-av img{width:28px;height:auto;display:block;}
+  .feed-list{display:flex;flex-direction:column;gap:18px;}
+  .post{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(10,30,50,.04);}
+  .post-head{display:flex;align-items:center;gap:12px;padding:12px 14px;}
+  .post-av{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;}
+  .post-av img{width:27px;height:auto;display:block;}
   .post-meta{flex:1;min-width:0;line-height:1.45;}
   .post-meta b{display:block;font-family:var(--font-display);font-size:14.5px;color:var(--head);}
-  .post-meta time{font-size:12px;color:var(--ink-3);}
-  .post-type{flex:none;font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap;background:var(--teal-soft);color:var(--teal-text);}
-  .post-type.pt-study{background:#e0ecff;color:#1e40af;}
-  .post-type.pt-news{background:var(--amber-soft);color:var(--amber-text);}
-  :root[data-theme="dark"] .post-type.pt-study{background:#172554;color:#93c5fd;}
-  .post-pin{display:flex;align-items:center;gap:6px;padding:6px 18px 0;font-size:12px;color:var(--amber-text);}
-  .post-pin svg{width:13px;height:13px;}
-  .post-text{padding:10px 18px 14px;font-size:15.5px;line-height:2;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;}
+  .post-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:12px;color:var(--ink-3);}
+  .post-sub .pt{font-weight:700;color:var(--teal-text);}
+  .post-sub .pt.pt-study{color:#1d4ed8;}
+  .post-sub .pt.pt-news{color:var(--amber-text);}
+  :root[data-theme="dark"] .post-sub .pt.pt-study{color:#93c5fd;}
+  .post-sub svg{width:12px;height:12px;color:var(--amber-text);}
+  .post-share{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink-3);cursor:pointer;}
+  .post-share:hover{background:var(--mint);color:var(--head);}
+  .post-share svg{width:19px;height:19px;}
+  .post-poster{position:relative;display:flex;align-items:center;justify-content:center;min-height:230px;padding:38px 26px 56px;text-align:center;overflow:hidden;color:#fff;background:linear-gradient(145deg,#0F6E56 0%,#085041 55%,#04342C 100%);}
+  .post-poster::before,.post-poster::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.06;}
+  .post-poster::before{width:240px;height:240px;top:-90px;inset-inline-start:-70px;}
+  .post-poster::after{width:200px;height:200px;bottom:-80px;inset-inline-end:-50px;}
+  .post-poster p{position:relative;margin:0;font-family:var(--font-display);font-size:22px;line-height:2.05;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .post-poster img{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);height:22px;width:auto;filter:brightness(0) invert(1);opacity:.8;}
+  .post-text{padding:2px 18px 16px;font-size:15.5px;line-height:2;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;}
   .post-text.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;}
-  .post-more{display:block;margin:-6px 18px 12px;padding:0;border:0;background:none;color:var(--teal-text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
-  .post.quote .post-text{margin:10px 18px 16px;padding:22px 16px;text-align:center;font-family:var(--font-display);font-size:19px;line-height:2.1;color:var(--head);background:var(--mint);border-radius:12px;border-top:3px solid var(--teal);}
-  .post.quote .post-more{text-align:center;margin:-8px 18px 14px;}
-  .post-img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;cursor:zoom-in;background:var(--off-bg);}
-  .post-foot{display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line);}
-  .post-act{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:8px;cursor:pointer;}
-  .post-act:hover{background:var(--fill-ghost,var(--mint));color:var(--head);}
-  .post-act svg{width:16px;height:16px;}
+  .post-more{display:block;margin:-8px 18px 14px;padding:0;border:0;background:none;color:var(--teal-text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .post-media{position:relative;overflow:hidden;background:#0b1f1c;}
+  .post-media .bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(24px) brightness(.85);}
+  .post-img{position:relative;display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:80vh;cursor:zoom-in;}
+  .post{scroll-margin-top:96px;}
+  .post.flash{animation:postFlash 2.8s ease;}
+  @keyframes postFlash{0%,65%{box-shadow:0 0 0 3px var(--teal),0 10px 30px rgba(15,110,86,.28);}100%{box-shadow:0 1px 2px rgba(10,30,50,.04);}}
+  .post-body{position:relative;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+  .heart-pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;}
+  .heart-pop svg{width:104px;height:104px;fill:#fff;filter:drop-shadow(0 6px 16px rgba(0,0,0,.4));transform:scale(.3);}
+  .heart-pop.go{animation:heartFade .95s ease forwards;}
+  .heart-pop.go svg{animation:heartScale .95s cubic-bezier(.2,1.4,.4,1) forwards;}
+  @keyframes heartFade{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+  @keyframes heartScale{0%{transform:scale(.3)}30%{transform:scale(1.18)}52%{transform:scale(.95)}100%{transform:scale(1)}}
+  .post-bar{display:flex;align-items:center;gap:6px;padding:6px 10px 10px;}
+  .post-bar .sp{flex:1;}
+  .post-like{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:6px 10px;border-radius:999px;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+  .post-like:hover{background:var(--mint);}
+  .post-like svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .post-like.on{color:#e11d48;}
+  .post-like.on svg{fill:#e11d48;stroke:#e11d48;animation:likeBump .38s ease;}
+  @keyframes likeBump{0%{transform:scale(.7)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
   #feedMore{display:block;margin:18px auto 0;}
-  #postLightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible;}
-  #postLightbox::backdrop{background:rgba(0,0,0,.82);}
-  #postLightbox img{display:block;max-width:96vw;max-height:92vh;border-radius:10px;}
+  #postLightbox{border:0;padding:0;margin:0;background:transparent;width:100vw;height:100vh;max-width:none;max-height:none;outline:none;}
+  #postLightbox[open]{display:flex;align-items:center;justify-content:center;}
+  #postLightbox::backdrop{background:rgba(0,0,0,.88);}
+  #postLightbox img{display:block;max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:10px;outline:none;}
+  #postLightbox .lb-x{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer;}
   .sub-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600;}
   .sub-done{padding:16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);line-height:1.95;font-size:14.5px;}
   .sub-done strong{color:var(--teal-text);}
@@ -665,6 +690,7 @@
     <a href="#about">عن المنصة</a>
     <a href="#" id="installLink" hidden>ثبّت التطبيق</a>
   </div>
+  <p class="f-privacy">بيانات الطلب (الاسم والرقم) بنستخدمها لتفعيل اشتراكك بس.<span id="fAnalytics" hidden> وبنستخدم إحصائيات مجهولة الهوية لتحسين المنصة.</span></p>
   </div>
 </footer>
 
@@ -675,7 +701,7 @@
   <button type="button" class="ib-x" id="ibX" aria-label="إغلاق">✕</button>
 </div>
 
-<dialog id="postLightbox" aria-label="عرض الصورة"><img alt=""></dialog>
+<dialog id="postLightbox" aria-label="عرض الصورة"><button type="button" class="lb-x" aria-label="إغلاق">&times;</button><img alt=""></dialog>
 <dialog id="contentDialog" aria-labelledby="dlgTitle">
   <div class="dlg-head"><h3 id="dlgTitle"></h3><div class="dlg-actions"><button type="button" class="dlg-share" aria-label="مشاركة الرابط" title="مشاركة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button type="button" class="dlg-close" aria-label="إغلاق">✕</button></div></div>
   <div class="dlg-sub"><span id="dlgSub"></span><span class="dlg-toast" id="dlgToast" hidden>تم نسخ الرابط</span></div>
@@ -813,6 +839,7 @@ const paymentReady = (async () => {
     if(/^https?:\/\//i.test(str(d.contact, 300))) PAYMENT.contact = str(d.contact, 300);
     if(typeof d.packageText === 'string') PAYMENT.packageText = str(d.packageText, 300);
     const rw = parsePhone(str(d.receiptWhatsapp, 30)); if(rw) PAYMENT.receiptWa = rw;
+    initAnalytics(str(d.analyticsId, 20).toUpperCase());
     PAYMENT.paused = d.paused === true;
     if(str(d.pausedMessage, 200)) PAYMENT.pausedMessage = str(d.pausedMessage, 200);
   }catch(e){ console.warn('FullMark payment settings unavailable, using defaults:', e.message); }
@@ -958,7 +985,7 @@ function renderLevels(){
       btn.innerHTML = `<span class="lv-num">${rank === 99 ? '•' : (rank + 1).toLocaleString('en-US')}</span>
         <span class="lv-body"><span class="lv-name">${esc(displayLevel(f.level) || f.name)}</span><span class="lv-meta">${n ? cnt(n, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' · ' + cnt(lecs, 'محاضرة واحدة', 'محاضرتان', 'محاضرات', 'محاضرة') : 'قريباً'}</span></span>
         <span class="lv-go">${CHEVRON}</span>`;
-      btn.addEventListener('click', () => { location.hash = f.id; });
+      btn.addEventListener('click', () => { fmTrack('select_level', { level: String(displayLevel(f.level) || f.name || '').slice(0, 60) }); location.hash = f.id; });
       list.appendChild(btn);
     });
     wrap.appendChild(list);
@@ -1175,6 +1202,18 @@ function amountDue(p){
   const o = offer(p);
   return o ? { now: o.now, was: o.was, pct: o.pct } : { now: Number(p.price), was: 0, pct: 0 };
 }
+function initAnalytics(id){
+  if(!/^G-[A-Z0-9]{6,14}$/.test(id) || navigator.doNotTrack === '1' || window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', id, { anonymize_ip: true });
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.appendChild(sc);
+  const note = document.getElementById('fAnalytics'); if(note) note.hidden = false;
+}
+function fmTrack(name, params){ try{ if(window.gtag) window.gtag('event', name, params || {}); }catch(e){} }
 function parsePhone(raw){
   let d = String(raw || '').replace(/[٠-٩]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[^\d]/g, '');
   if(d.startsWith('00')) d = d.slice(2);
@@ -1210,6 +1249,7 @@ function initBrowserWarn(){
 
 function openSubscribe(p){
   currentSub = p;
+  fmTrack('begin_checkout', { item_name: String(p.name || '').slice(0, 80) });
   const a = amountDue(p);
   document.getElementById('subTitle').innerHTML = 'اشتراك في ' + mx(p.name);
   document.getElementById('subPrice').innerHTML = 'المبلغ المطلوب: ' + (a.was ? `<s>${esc(a.was)}</s>` : '') + `<b>${esc(a.now)} جنيه</b>` + (a.pct ? `<span class="pct">خصم ${a.pct}%</span>` : '');
@@ -1326,6 +1366,7 @@ document.getElementById('subSend').addEventListener('click', async () => {
     try{ localStorage.setItem(key, String(Date.now())); }catch(e){}
     say('');
     showSubDone();
+    fmTrack('generate_lead', { method: 'receipt_upload', item_name: String(currentSub.name || '').slice(0, 80) });
   }catch(err){
     console.error('subscribe failed', err);
     const m = err && err.message;
@@ -1365,6 +1406,7 @@ document.getElementById('subWaFallback').addEventListener('click', async () => {
     try{ localStorage.setItem(key, String(Date.now())); }catch(e){}
     say('');
     showSubDone();
+    fmTrack('generate_lead', { method: 'receipt_whatsapp', item_name: String(currentSub.name || '').slice(0, 80) });
     const text = 'أهلاً 👋\nأنا ' + name + '، دفعت اشتراك مادة ' + String(currentSub.name || '') + ' وده إيصال الدفع.';
     document.getElementById('subWaSend').href = 'https://wa.me/' + PAYMENT.receiptWa + '?text=' + encodeURIComponent(text);
     document.getElementById('subWaStep').hidden = false;
@@ -1407,60 +1449,298 @@ function postImgSrc(v){
   return (/^data:image\/(jpeg|png|webp);base64,/i.test(v) || /^https:\/\//i.test(v)) ? v : '';
 }
 const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
-const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
-const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
-function flashLabel(btn, label){
-  const old = btn.innerHTML;
-  btn.textContent = label;
-  setTimeout(() => { btn.innerHTML = old; }, 1800);
+const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+function postToast(msg){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0f2a26;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25);';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1900);
 }
-async function sharePost(p, btn){
-  const url = location.href.split('#')[0];
-  const text = String(p.text || '').slice(0, 140);
-  try{ if(navigator.share){ await navigator.share({ title: 'FullMark', text, url }); return; } }
+/* ----- صورة المنشور للمشاركة (باسم المنصة) ----- */
+function loadImg(src){
+  return new Promise((res, rej) => {
+    const i = new Image();
+    if(!/^data:/i.test(src)) i.crossOrigin = 'anonymous';
+    i.onload = () => res(i); i.onerror = () => rej(new Error('img'));
+    i.src = src;
+  });
+}
+function wrapLines(ctx, text, maxW){
+  const out = [];
+  for(const para of String(text).split('\n')){
+    const words = para.split(/\s+/).filter(Boolean);
+    if(!words.length){ out.push(''); continue; }
+    let line = '';
+    for(const w of words){
+      const t = line ? line + ' ' + w : w;
+      if(!line || ctx.measureText(t).width <= maxW) line = t; else { out.push(line); line = w; }
+    }
+    out.push(line);
+  }
+  return out;
+}
+function siteLabel(){ return (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, ''); }
+async function renderShareImage(p, logoSrc){
+  const W = 1080;
+  const text = String(p.text || '').trim();
+  const src = postImgSrc(p.image);
+  const FD = '"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif';
+  const FB = '"IBM Plex Sans Arabic","Noto Kufi Arabic",Tahoma,sans-serif';
+  try{ await Promise.all([document.fonts.load('700 48px "Noto Kufi Arabic"'), document.fonts.load('600 40px "IBM Plex Sans Arabic"'), document.fonts.load('400 40px "IBM Plex Sans Arabic"')]); }catch(e){}
+  const logo = logoSrc ? await loadImg(logoSrc).catch(() => null) : null;
+  const poster = POST_QUOTE_TYPES.includes(p.type) && !src && text;
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  ctx.direction = 'rtl';
+  const drawLogo = (cx, cy, r) => {
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(15,110,86,.25)'; ctx.stroke(); ctx.restore();
+    if(logo){ const h = r * 1.25, w = h * (logo.width / logo.height); ctx.drawImage(logo, cx - w / 2, cy - h / 2, w, h); }
+  };
+  const header = () => {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, 132);
+    ctx.fillStyle = '#e3ece9'; ctx.fillRect(0, 131, W, 1);
+    drawLogo(W - 24 - 46, 66, 46);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#0f2a26'; ctx.font = '700 38px ' + FD; ctx.fillText('FullMark', W - 24 - 92 - 16, 64);
+    ctx.fillStyle = '#5b7a74'; ctx.font = '400 26px ' + FB; ctx.fillText('مذكرات أكاديمية معتمدة', W - 24 - 92 - 16, 104);
+  };
+  const footer = (y) => {
+    ctx.fillStyle = '#085041'; ctx.fillRect(0, y, W, 96);
+    ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '500 28px ' + FB;
+    ctx.fillText(siteLabel(), W / 2, y + 58);
+    ctx.direction = 'rtl';
+  };
+
+  if(poster){
+    c.width = W; c.height = 1350;
+    ctx.direction = 'rtl';
+    const g = ctx.createLinearGradient(0, 0, W, 1350);
+    g.addColorStop(0, '#0F6E56'); g.addColorStop(0.55, '#085041'); g.addColorStop(1, '#04342C');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1350);
+    ctx.fillStyle = 'rgba(255,255,255,.06)';
+    ctx.beginPath(); ctx.arc(120, 80, 260, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(980, 1260, 230, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    let size = 70, lines = [];
+    for(; size >= 40; size -= 6){
+      ctx.font = '700 ' + size + 'px ' + FD;
+      lines = wrapLines(ctx, text, W - 190);
+      if(lines.length * size * 1.85 <= 820) break;
+    }
+    const lh = size * 1.85, top = 560 - (lines.length * lh) / 2 + lh * 0.7;
+    lines.forEach((ln, i) => ctx.fillText(ln, W / 2, top + i * lh));
+    drawLogo(W / 2, 1110, 54);
+    ctx.font = '700 38px ' + FD; ctx.fillText('FullMark', W / 2, 1218);
+    ctx.globalAlpha = .75; ctx.direction = 'ltr'; ctx.font = '400 26px ' + FB; ctx.fillText(siteLabel(), W / 2, 1268); ctx.globalAlpha = 1;
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'));
+  }
+
+  if(src){
+    const img = await loadImg(src);
+    let iw = W, ih = Math.round(img.height * W / img.width);
+    const maxH = 1500;
+    if(ih > maxH){ ih = maxH; iw = Math.round(img.width * maxH / img.height); }
+    c.width = W; c.height = 132 + ih + 96;
+    ctx.direction = 'rtl';
+    ctx.fillStyle = '#0b1f1c'; ctx.fillRect(0, 132, W, ih);
+    ctx.drawImage(img, Math.round((W - iw) / 2), 132, iw, ih);
+    header(); footer(132 + ih);
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.92));
+  }
+
+  // text-only (non-poster) post
+  ctx.font = '400 42px ' + FB;
+  let lines = wrapLines(ctx, text || 'FullMark', W - 150);
+  if(lines.length > 14){ lines = lines.slice(0, 14); lines[13] = lines[13].replace(/\s*\S*$/, '') + '…'; }
+  const LH = 80;
+  const bodyH = Math.max(560, lines.length * LH + 150);
+  c.width = W; c.height = 132 + bodyH + 96;
+  ctx.direction = 'rtl';
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, c.height);
+  ctx.fillStyle = '#f2f8f6'; ctx.fillRect(0, 132, W, bodyH);
+  ctx.fillStyle = '#14302b'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.font = '400 42px ' + FB;
+  lines.forEach((ln, i) => ctx.fillText(ln, W - 75, 132 + 95 + i * LH));
+  header(); footer(132 + bodyH);
+  return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'));
+}
+function downloadBlob(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function sharePost(id, p, logoSrc){
+  fmTrack('share', { content_type: 'post', item_id: id });
+  const url = location.href.split('#')[0] + '#post-' + id;
+  const text = String(p.text || '').trim();
+  const caption = (text ? text.slice(0, 280) + (text.length > 280 ? '…' : '') + '\n\n' : '') + 'FullMark — مذكرات أكاديمية معتمدة\n' + url;
+  postToast('جاري تجهيز المنشور…');
+  let file = null;
+  try{
+    const blob = await renderShareImage(p, logoSrc);
+    file = new File([blob], 'FullMark-post.' + (blob.type === 'image/jpeg' ? 'jpg' : 'png'), { type: blob.type });
+  }catch(e){ console.warn('share image failed', e); }
+  try{
+    if(file && navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], text: caption });
+      return;
+    }
+  }catch(e){ if(e && e.name === 'AbortError') return; }
+  if(file){
+    downloadBlob(file, file.name);
+    try{ await navigator.clipboard.writeText(caption); postToast('اتحفظت صورة المنشور واتنسخ الرابط'); }catch(e){ postToast('اتحفظت صورة المنشور'); }
+    return;
+  }
+  try{ if(navigator.share){ await navigator.share({ title: 'FullMark', text: caption }); return; } }
   catch(e){ if(e && e.name === 'AbortError') return; }
-  try{ await navigator.clipboard.writeText(text + '\n' + url); flashLabel(btn, 'تم النسخ'); }catch(e){}
+  try{ await navigator.clipboard.writeText(caption); postToast('تم نسخ المنشور'); }catch(e){}
 }
-async function copyPost(p, btn){
-  try{ await navigator.clipboard.writeText(String(p.text || '')); flashLabel(btn, 'تم النسخ'); }catch(e){}
+
+/* ----- الإعجابات (قلب) — حساب مجهول لكل جهاز، قلب واحد لكل جهاز ----- */
+let likeCtx = null;
+function getLikeCtx(){
+  if(!likeCtx){
+    likeCtx = (async () => {
+      await firebaseReady;
+      const [a, au, f] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+      ]);
+      const app2 = a.initializeApp(firebaseConfig, 'likes');
+      return { au, f, auth: au.getAuth(app2), db: f.getFirestore(app2) };
+    })();
+    likeCtx.catch(() => { likeCtx = null; });
+  }
+  return likeCtx;
 }
+async function writeLike(id, on){
+  const c = await getLikeCtx();
+  if(!c.auth.currentUser) await c.au.signInAnonymously(c.auth);
+  const ref = c.f.doc(c.db, 'posts', id, 'likes', c.auth.currentUser.uid);
+  if(!on){ await c.f.deleteDoc(ref); return 'ok'; }
+  const snap = await c.f.getDoc(ref);
+  if(snap.exists()) return 'exists';
+  await c.f.setDoc(ref, { createdAt: c.f.serverTimestamp() });
+  return 'ok';
+}
+async function fetchLikeCount(id){
+  try{ await firebaseReady; const r = await fb.getCountFromServer(fb.collection(db, 'posts', id, 'likes')); return r.data().count; }
+  catch(e){ return null; }
+}
+function likedSet(){ try{ return new Set(JSON.parse(localStorage.getItem('fm_liked') || '[]')); }catch(e){ return new Set(); } }
+function saveLiked(set){ try{ localStorage.setItem('fm_liked', JSON.stringify([...set].slice(-500))); }catch(e){} }
+function attachLikes(el, id, bodyEl, onSingleTap){
+  let on = likedSet().has(id), count = null, busy = false;
+  const btn = el.querySelector('.post-like'), num = btn.querySelector('.n'), pop = el.querySelector('.heart-pop');
+  const paint = () => {
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    num.textContent = (count && count > 0) ? count.toLocaleString('ar-EG') : '';
+  };
+  const apply = async (want) => {
+    if(busy || want === on) return;
+    busy = true;
+    const prevOn = on, prevCount = count;
+    on = want; if(count !== null) count = Math.max(0, count + (want ? 1 : -1));
+    paint();
+    const set = likedSet(); if(want) set.add(id); else set.delete(id); saveLiked(set);
+    try{
+      const r = await writeLike(id, want);
+      if(want) fmTrack('post_like', { item_id: id });
+      if(r === 'exists' && count !== null){ count = Math.max(0, count - 1); paint(); }
+    }catch(e){
+      console.warn('like failed', e);
+      on = prevOn; count = prevCount; paint();
+      const s2 = likedSet(); if(prevOn) s2.add(id); else s2.delete(id); saveLiked(s2);
+      postToast('تعذّر تسجيل الإعجاب دلوقتي، جرّب تاني');
+    }finally{ busy = false; }
+  };
+  btn.addEventListener('click', () => apply(!on));
+  let last = 0, timer = null;
+  bodyEl.addEventListener('click', ev => {
+    if(ev.target.closest('.post-more')) return;
+    const now = Date.now();
+    if(now - last < 330){
+      last = 0;
+      if(timer){ clearTimeout(timer); timer = null; }
+      pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
+      apply(true);
+      return;
+    }
+    last = now;
+    if(onSingleTap && ev.target.closest('.post-img')){ timer = setTimeout(() => { timer = null; onSingleTap(); }, 320); }
+  });
+  paint();
+  return { setCount(n){ count = n; paint(); } };
+}
+
 function postTypeClass(t){ return t === 'study' || t === 'faida' ? 'pt-study' : t === 'news' ? 'pt-news' : ''; }
-function buildPost(p, logoSrc){
+const ICON_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+function buildPost(id, p, logoSrc){
+  const src = postImgSrc(p.image);
+  const text = String(p.text || '').slice(0, 1500);
+  const poster = POST_QUOTE_TYPES.includes(p.type) && !src && text;
   const el = document.createElement('article');
-  el.className = 'post' + (POST_QUOTE_TYPES.includes(p.type) ? ' quote' : '');
+  el.className = 'post'; el.id = 'post-' + id;
+
+  // header: logo | FullMark + (type . time . pinned)
   const head = document.createElement('div'); head.className = 'post-head';
   const av = document.createElement('span'); av.className = 'post-av';
   if(logoSrc){ const li = document.createElement('img'); li.alt = ''; li.src = logoSrc; av.appendChild(li); }
   const meta = document.createElement('div'); meta.className = 'post-meta';
   const nm = document.createElement('b'); nm.textContent = 'FullMark';
+  const sub = document.createElement('div'); sub.className = 'post-sub';
+  const parts = [];
+  if(POST_TYPES[p.type]){ const t = document.createElement('span'); t.className = 'pt ' + postTypeClass(p.type); t.textContent = POST_TYPES[p.type]; parts.push(t); }
   const tm = document.createElement('time'); tm.textContent = postWhen(p); tm.title = postDate(p);
   if(postMs(p)) tm.dateTime = new Date(postMs(p)).toISOString();
-  meta.append(nm, tm);
+  if(tm.textContent) parts.push(tm);
+  if(p.pinned === true){ const pin = document.createElement('span'); pin.innerHTML = ICON_PIN; pin.title = 'منشور مثبّت'; pin.style.display = 'inline-flex'; parts.push(pin); }
+  parts.forEach((x, i) => { if(i){ const d = document.createElement('span'); d.textContent = '·'; sub.appendChild(d); } sub.appendChild(x); });
+  meta.append(nm, sub);
   head.append(av, meta);
-  if(POST_TYPES[p.type]){ const t = document.createElement('span'); t.className = 'post-type ' + postTypeClass(p.type); t.textContent = POST_TYPES[p.type]; head.appendChild(t); }
   el.appendChild(head);
-  if(p.pinned === true){ const pin = document.createElement('div'); pin.className = 'post-pin'; pin.innerHTML = ICON_PIN + '<span>منشور مثبّت</span>'; el.appendChild(pin); }
-  if(p.text){
-    const tx = document.createElement('div'); tx.className = 'post-text clamp'; tx.textContent = String(p.text).slice(0, 1500);
-    el.appendChild(tx);
+
+  // body (double-tap = like)
+  const body = document.createElement('div'); body.className = 'post-body';
+  let zoom = null;
+  if(poster){
+    const box = document.createElement('div'); box.className = 'post-poster';
+    const pp = document.createElement('p'); pp.textContent = text; box.appendChild(pp);
+    if(logoSrc){ const wm = document.createElement('img'); wm.alt = ''; wm.src = logoSrc; box.appendChild(wm); }
+    body.appendChild(box);
+  }else{
+    if(src){
+      const media = document.createElement('div'); media.className = 'post-media';
+      const bg = document.createElement('img'); bg.className = 'bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); bg.src = src;
+      const im = document.createElement('img'); im.className = 'post-img'; im.loading = 'lazy'; im.alt = ''; im.src = src;
+      im.addEventListener('error', () => media.remove());
+      media.append(bg, im); body.appendChild(media);
+      zoom = () => { const lb = document.getElementById('postLightbox'); lb.querySelector('img').src = src; lb.showModal(); };
+    }
+    if(text){
+      const tx = document.createElement('div'); tx.className = 'post-text clamp'; tx.textContent = text;
+      if(src) tx.style.paddingTop = '14px';
+      body.appendChild(tx);
+    }
   }
-  const src = postImgSrc(p.image);
-  if(src){
-    const im = document.createElement('img'); im.className = 'post-img'; im.loading = 'lazy'; im.alt = ''; im.src = src;
-    im.addEventListener('click', () => { const lb = document.getElementById('postLightbox'); lb.querySelector('img').src = src; lb.showModal(); });
-    im.addEventListener('error', () => im.remove());
-    el.appendChild(im);
-  }
-  const foot = document.createElement('div'); foot.className = 'post-foot';
-  const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'post-act'; sh.innerHTML = ICON_SHARE + 'مشاركة';
-  sh.addEventListener('click', () => sharePost(p, sh));
-  foot.appendChild(sh);
-  if(p.text){
-    const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'post-act'; cp.innerHTML = ICON_COPY + 'نسخ النص';
-    cp.addEventListener('click', () => copyPost(p, cp));
-    foot.appendChild(cp);
-  }
-  el.appendChild(foot);
+  const pop = document.createElement('div'); pop.className = 'heart-pop'; pop.innerHTML = ICON_HEART; body.appendChild(pop);
+  el.appendChild(body);
+
+  // action bar: heart + count | share
+  const bar = document.createElement('div'); bar.className = 'post-bar';
+  const like = document.createElement('button'); like.type = 'button'; like.className = 'post-like'; like.setAttribute('aria-label', 'إعجاب');
+  like.innerHTML = ICON_HEART + '<span class="n"></span>';
+  const sp = document.createElement('span'); sp.className = 'sp';
+  const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'post-share'; sh.setAttribute('aria-label', 'مشاركة'); sh.innerHTML = ICON_SHARE;
+  sh.addEventListener('click', () => sharePost(id, p, logoSrc));
+  bar.append(like, sp, sh);
+  el.appendChild(bar);
+
+  el._likes = attachLikes(el, id, body, zoom);
   return el;
 }
 // long posts are folded to 7 lines with a "show more" toggle (only when they really overflow)
@@ -1479,18 +1759,26 @@ function setupClamp(el){
   const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
   requestAnimationFrame(() => ready.then(run));
 }
+function hashPostId(){ const m = /^#post-([A-Za-z0-9]{6,40})$/.exec(location.hash || ''); return m ? m[1] : ''; }
 async function loadFeed(more){
   if(feedBusy || feedDone && more) return;
   feedBusy = true;
   try{
     await firebaseReady;
     const items = [];
+    const target = more ? '' : hashPostId();
+    if(target){
+      try{
+        const d = await fb.getDoc(fb.doc(db, 'posts', target));
+        if(d.exists()){ feedShown.add(target); items.push([target, d.data()]); }
+      }catch(e){}
+    }
     if(!more){
       try{
         const ps = await fb.getDocs(fb.query(fb.collection(db, 'posts'), fb.where('pinned', '==', true), fb.limit(2)));
         const pinned = []; ps.forEach(d => pinned.push([d.id, d.data()]));
         pinned.sort((a, b) => postMs(b[1]) - postMs(a[1]));
-        pinned.forEach(x => { feedShown.add(x[0]); items.push(x); });
+        pinned.forEach(x => { if(!feedShown.has(x[0])){ feedShown.add(x[0]); items.push(x); } });
       }catch(e){}
     }
     const parts = [fb.collection(db, 'posts'), fb.orderBy('createdAt', 'desc')];
@@ -1504,19 +1792,29 @@ async function loadFeed(more){
     const logoEl = document.querySelector('.brand-seal img');
     const logoSrc = logoEl ? logoEl.src : '';
     document.getElementById('feed').hidden = false;
-    items.forEach(x => { const el = buildPost(x[1], logoSrc); list.appendChild(el); setupClamp(el); });
+    items.forEach(x => {
+      const el = buildPost(x[0], x[1], logoSrc);
+      list.appendChild(el); setupClamp(el);
+      fetchLikeCount(x[0]).then(n => { if(n !== null && el._likes) el._likes.setCount(n); });
+    });
     document.getElementById('feed').hidden = list.children.length === 0;
     document.getElementById('feedMore').hidden = feedDone;
+    if(target){
+      const t = document.getElementById('post-' + target);
+      if(t){ t.classList.add('flash'); setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200); }
+    }
   }catch(e){
     console.warn('FullMark feed unavailable:', e && e.message);
   }finally{ feedBusy = false; }
 }
 document.getElementById('feedMore').addEventListener('click', () => loadFeed(true));
+document.querySelector('#postLightbox .lb-x').addEventListener('click', e => { e.stopPropagation(); document.getElementById('postLightbox').close(); });
 document.getElementById('postLightbox').addEventListener('click', e => { e.currentTarget.close(); });
 (function(){
   const sentinel = document.getElementById('feedSentinel');
   if(!sentinel) return;
   const start = () => { if(!feedLoaded){ feedLoaded = true; loadFeed(false); } };
+  if(hashPostId()){ start(); return; }
   if('IntersectionObserver' in window){
     const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); start(); } }, { rootMargin: '600px' });
     io.observe(sentinel);
