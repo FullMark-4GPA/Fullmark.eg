@@ -245,6 +245,7 @@
   .price{font-size:22px;font-weight:700;line-height:1.2;color:var(--head);}
   .price small{font-size:12px;font-weight:400;color:var(--ink-3);}
   .price.none{font-size:13.5px;font-weight:500;color:var(--ink-3);}
+  .price.free{color:var(--teal-text);}
   .btn-buy{font-size:14px;font-weight:600;padding:9px 26px;border-radius:8px;background:var(--teal);color:#fff;transition:background .15s,transform .1s;}
   .btn-buy:hover{background:var(--teal-hover);}
   .btn-buy:active{transform:scale(.97);}
@@ -419,6 +420,42 @@
   .sub-form{display:grid;gap:10px;}
   .sub-form input[type=file]{padding:8px;font-size:13px;}
   .sub-note{font-size:12.5px;color:var(--ink-2);line-height:1.8;}
+  .sub-warn{padding:12px 14px;border-radius:12px;border:1px solid #e0a43a;background:rgba(224,164,58,.12);color:var(--ink);font-size:13px;line-height:1.85;margin-bottom:12px;}
+  .sub-warn .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .sub-warn .copy-btn{display:inline-flex;align-items:center;text-decoration:none;}
+  .sub-warn .copy-btn[hidden]{display:none;}
+
+  /* ===== منشورات FullMark ===== */
+  .feed{max-width:680px;margin:48px auto 0;padding:0 20px;}
+  .feed-sub{margin:-6px 0 18px;color:var(--ink-2);font-size:14px;line-height:1.8;}
+  .feed-list{display:flex;flex-direction:column;gap:16px;}
+  .post{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(10,30,50,.04);}
+  .post-head{display:flex;align-items:center;gap:12px;padding:14px 18px 4px;}
+  .post-av{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;}
+  .post-av img{width:28px;height:auto;display:block;}
+  .post-meta{flex:1;min-width:0;line-height:1.45;}
+  .post-meta b{display:block;font-family:var(--font-display);font-size:14.5px;color:var(--head);}
+  .post-meta time{font-size:12px;color:var(--ink-3);}
+  .post-type{flex:none;font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap;background:var(--teal-soft);color:var(--teal-text);}
+  .post-type.pt-study{background:#e0ecff;color:#1e40af;}
+  .post-type.pt-news{background:var(--amber-soft);color:var(--amber-text);}
+  :root[data-theme="dark"] .post-type.pt-study{background:#172554;color:#93c5fd;}
+  .post-pin{display:flex;align-items:center;gap:6px;padding:6px 18px 0;font-size:12px;color:var(--amber-text);}
+  .post-pin svg{width:13px;height:13px;}
+  .post-text{padding:10px 18px 14px;font-size:15.5px;line-height:2;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;}
+  .post-text.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;}
+  .post-more{display:block;margin:-6px 18px 12px;padding:0;border:0;background:none;color:var(--teal-text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .post.quote .post-text{margin:10px 18px 16px;padding:22px 16px;text-align:center;font-family:var(--font-display);font-size:19px;line-height:2.1;color:var(--head);background:var(--mint);border-radius:12px;border-top:3px solid var(--teal);}
+  .post.quote .post-more{text-align:center;margin:-8px 18px 14px;}
+  .post-img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;cursor:zoom-in;background:var(--off-bg);}
+  .post-foot{display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line);}
+  .post-act{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:8px;cursor:pointer;}
+  .post-act:hover{background:var(--fill-ghost,var(--mint));color:var(--head);}
+  .post-act svg{width:16px;height:16px;}
+  #feedMore{display:block;margin:18px auto 0;}
+  #postLightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible;}
+  #postLightbox::backdrop{background:rgba(0,0,0,.82);}
+  #postLightbox img{display:block;max-width:96vw;max-height:92vh;border-radius:10px;}
   .sub-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600;}
   .sub-done{padding:16px;border-radius:12px;background:var(--teal-soft);color:var(--ink);line-height:1.95;font-size:14.5px;}
   .sub-done strong{color:var(--teal-text);}
@@ -538,9 +575,12 @@
   <svg class="ecg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path class="base" pathLength="1000" d="M0 40H300l20 0 15-28 17 56 16-42 12 14H700l20 0 15-32 17 62 16-40 12 10H1200"/><path class="pulse" pathLength="1000" d="M0 40H300l20 0 15-28 17 56 16-42 12 14H700l20 0 15-32 17 62 16-40 12 10H1200"/></svg>
   </section>
   <div class="demo-banner" id="demoBanner" hidden>المعروض حالياً بيانات تجريبية للمعاينة — بمجرد إضافة الكليات والمواد الفعلية من لوحة التحكم، سيحل محتواك محلها تلقائياً.</div>
-  <section class="showcase" id="showcase" hidden>
-    <h2 class="group-title">المواد المتاحة الآن</h2>
-    <div class="mini-grid" id="showcaseGrid"></div>
+  <div id="feedSentinel" aria-hidden="true" style="height:1px"></div>
+  <section class="feed" id="feed" aria-labelledby="feedTitle" hidden>
+    <h2 class="group-title" id="feedTitle">منشورات FullMark</h2>
+    <p class="feed-sub">تذكير وفائدة ودعاء، بنشاركها معاك على طول الطريق.</p>
+    <div class="feed-list" id="feedList"></div>
+    <button type="button" class="copy-btn" id="feedMore" hidden>عرض المزيد</button>
   </section>
   <section class="voices" id="voices" aria-labelledby="voicesTitle">
     <h2 class="group-title" id="voicesTitle">ماذا يقول الطلبة</h2>
@@ -635,6 +675,7 @@
   <button type="button" class="ib-x" id="ibX" aria-label="إغلاق">✕</button>
 </div>
 
+<dialog id="postLightbox" aria-label="عرض الصورة"><img alt=""></dialog>
 <dialog id="contentDialog" aria-labelledby="dlgTitle">
   <div class="dlg-head"><h3 id="dlgTitle"></h3><div class="dlg-actions"><button type="button" class="dlg-share" aria-label="مشاركة الرابط" title="مشاركة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button type="button" class="dlg-close" aria-label="إغلاق">✕</button></div></div>
   <div class="dlg-sub"><span id="dlgSub"></span><span class="dlg-toast" id="dlgToast" hidden>تم نسخ الرابط</span></div>
@@ -665,20 +706,28 @@
         <small>هيوصلك كود التفعيل على الرقم ده بعد مراجعة الإيصال، فتأكد إنه صحيح وعليه واتساب.</small><a id="subBot" hidden></a></div></li>
       <li><span class="n">3</span><div><b>ارفع صورة الإيصال</b> واكتب بياناتك:</div></li>
     </ol>
+    <div class="sub-warn" id="subBrowserWarn" hidden>
+      ⚠️ لو زرار «اختيار الصورة» مش بيفتح معاك، فالصفحة غالباً مفتوحة جوه متصفح تطبيق (تيك توك / فيسبوك / إنستجرام...) أو التطبيق متثبّت من متصفح شاومي. افتحها من متصفح <b>Chrome</b> وهتشتغل. ولو مفيش Chrome على موبايلك، نزّله من Google Play.
+      <div class="row"><a class="copy-btn" id="subOpenChrome" href="#" hidden>فتح في Chrome</a><button type="button" class="copy-btn" id="subCopyLink">نسخ رابط الصفحة</button></div>
+    </div>
     <div class="sub-form" id="subForm">
       <label class="rp-l">الاسم بالكامل<input id="subName" maxlength="100" autocomplete="name"></label>
       <label class="rp-l">رقم واتساب (هيوصلك عليه الكود)<input id="subPhone" type="tel" inputmode="tel" maxlength="20" dir="ltr" placeholder="01012345678" autocomplete="tel"></label>
       <label class="rp-l">صورة الإيصال<input type="file" id="subReceipt" accept="image/*"></label>
+      <button type="button" class="copy-btn" id="subWaFallback" hidden>الزرار مبيفتحش؟ ابعت الإيصال على واتساب</button>
       <input type="text" id="subWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="rp-actions"><button type="button" id="subSend" class="btn-buy">إرسال الطلب</button><span id="subStatus" role="status"></span></div>
     </div>
     <div class="sub-done" id="subDone" hidden>
       <strong>تم إرسال طلبك بنجاح.</strong><br>
-      هنراجع الإيصال، ويوصلك كود التفعيل على واتساب خلال دقائق بإذن الله.<br>
+      هنراجع الإيصال، ويوصلك كود التفعيل على واتساب في أقرب وقت بإذن الله.<br>
       <strong>تابع رسائل واتساب على الرقم اللي كتبته.</strong><span id="subBot2" hidden></span>
+      <div id="subFromNum" hidden style="margin-top:8px;">الكود هيجيلك على واتساب من الرقم ده: <b dir="ltr" id="subFromNumVal"></b> — احفظه عندك عشان تعرفه.</div>
+      <div id="subWaStep" hidden style="margin-top:12px;"><strong>آخر خطوة:</strong> اضغط الزرار وابعت صورة الإيصال على واتساب عشان نراجع طلبك.
+        <div class="rp-actions"><a class="btn-buy" id="subWaSend" target="_blank" rel="noopener">ابعت الإيصال على واتساب</a></div></div>
       <div class="rp-actions"><a class="btn-buy" id="subOpen" target="_blank" rel="noopener" hidden>افتح المذكرة وادخل الكود</a><button type="button" class="copy-btn" id="subDoneClose">تم</button></div>
     </div>
-    <div class="sub-last">4. هيوصلك كود التفعيل على واتساب خلال دقائق.</div>
+    <div class="sub-last">4. هيوصلك كود التفعيل على واتساب في أقرب وقت بعد مراجعة الإيصال.</div>
     <div class="sub-note" id="subPackage"></div>
   </div>
 </dialog>
@@ -747,7 +796,7 @@ function imgUrl(u){
   return /^https?:\/\//i.test(u) ? u : '';
 }
 // Payment details shown in the on-site checkout (same ones the lecture files show)
-const PAYMENT = { number: '01036119186', methods: 'Vodafone Cash أو InstaPay', bot: 'FullmarkEg_bot', contact: 'https://t.me/m84564694', packageText: 'فيه سعر خاص لو اشتركت في المواد الأساسية الخمس معاً بدل كل مادة لوحدها.', paused: false, pausedMessage: 'الاشتراك متوقف مؤقتاً. حاول مرة أخرى بعد قليل أو تواصل معنا.' };
+const PAYMENT = { receiptWa: '', number: '01036119186', methods: 'Vodafone Cash أو InstaPay', bot: 'FullmarkEg_bot', contact: 'https://t.me/m84564694', packageText: 'فيه سعر خاص لو اشتركت في المواد الأساسية الخمس معاً بدل كل مادة لوحدها.', paused: false, pausedMessage: 'الاشتراك متوقف مؤقتاً. حاول مرة أخرى بعد قليل أو تواصل معنا.' };
 // The values above are only the fallback. The live values come from Firestore (settings/payment),
 // which you edit from Admin > الإعدادات > بيانات الدفع, so no code change is needed.
 const paymentReady = (async () => {
@@ -763,6 +812,7 @@ const paymentReady = (async () => {
     if(/^[A-Za-z0-9_]{3,64}$/.test(bot)) PAYMENT.bot = bot;
     if(/^https?:\/\//i.test(str(d.contact, 300))) PAYMENT.contact = str(d.contact, 300);
     if(typeof d.packageText === 'string') PAYMENT.packageText = str(d.packageText, 300);
+    const rw = parsePhone(str(d.receiptWhatsapp, 30)); if(rw) PAYMENT.receiptWa = rw;
     PAYMENT.paused = d.paused === true;
     if(str(d.pausedMessage, 200)) PAYMENT.pausedMessage = str(d.pausedMessage, 200);
   }catch(e){ console.warn('FullMark payment settings unavailable, using defaults:', e.message); }
@@ -980,13 +1030,20 @@ function offer(p){
 function fmtDate(iso){
   try{ return new Date(iso + 'T12:00:00').toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' }); }catch(e){ return ''; }
 }
+// A subject is free only when its price is an explicit 0 (an empty price means "price later")
+function isFree(p){
+  const v = p && p.price;
+  return v !== null && v !== undefined && v !== '' && Number(v) === 0;
+}
 function priceHtml(p){
+  if(isFree(p)) return '<div class="price free">مجانية</div>';
   if(!p.price) return '<div class="price none">السعر لاحقاً</div>';
   const o = offer(p);
   if(!o) return `<div class="price">${esc(p.price)} <small>ج.م / الكود</small></div>`;
   return `<div class="price offer"><span class="was">${esc(o.was)}</span><span class="now">${esc(o.now)} <small>ج.م / الكود</small></span></div>`;
 }
 function miniPrice(p){
+  if(isFree(p)) return '<b class="mp">مجانية</b>';
   if(!p.price) return '';
   const o = offer(p);
   return o ? `<b class="mp"><s>${esc(o.was)}</s><span>${esc(o.now)} ج.م</span></b>` : `<b>${esc(p.price)} ج.م</b>`;
@@ -1046,6 +1103,8 @@ function buildSubject(s){
   const live = lec.length > 0;
   const href = safeUrl(s.link);
   const canBuy = live && Number(s.price) > 0;
+  const free = live && isFree(s);
+  const actionable = canBuy || free;
 
   const count = isReview
     ? cnt(lec.length, 'ملف واحد', 'ملفان', 'ملفات', 'ملف')
@@ -1061,7 +1120,7 @@ function buildSubject(s){
     <div class="cover" style="${coverStyle(s.id || s.name, isReview, live)}">
       <svg class="cover-art" viewBox="0 0 300 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${coverArt(s.id || s.name)}</svg>
       ${imgUrl(s.image) ? `<img class="cover-img" src="${esc(imgUrl(s.image))}" alt="" loading="lazy">` : ''}
-      ${live && o ? `<span class="deal">خصم ${o.pct}%</span>` : ''}<span class="tag ${live ? 'live' : ''}">${live ? 'متاحة الآن' : 'قريباً'}</span>
+      ${live && o ? `<span class="deal">خصم ${o.pct}%</span>` : ''}${free ? '<span class="deal">مجاناً</span>' : ''}<span class="tag ${live ? 'live' : ''}">${live ? 'متاحة الآن' : 'قريباً'}</span>
     </div>
     <span class="c-ic">${isReview ? ICON_CHECK : ICON_BOOK}</span>
     <h3 class="s-title">${mx(s.name)}</h3>
@@ -1072,7 +1131,7 @@ function buildSubject(s){
       ${live ? `<div class="c-meta"><span>${count}</span><button type="button" class="s-toggle" aria-haspopup="dialog">عرض المحتوى</button></div>` : ''}
       <div class="s-buy">
         ${price}
-        <button type="button" class="btn-buy ${canBuy ? '' : 'off'}" data-sub${canBuy ? '' : ' disabled aria-disabled="true"'}>${canBuy ? 'اشتراك' : 'قريباً'}</button>
+        <button type="button" class="btn-buy ${actionable ? '' : 'off'}" data-sub${actionable ? '' : ' disabled aria-disabled="true"'}>${canBuy ? 'اشتراك' : free ? (href ? 'افتح مجاناً' : 'عرض المحتوى') : 'قريباً'}</button>
         ${note}
       </div>
     </div>`;
@@ -1081,6 +1140,7 @@ function buildSubject(s){
   if(toggle) toggle.addEventListener('click', () => openContent(s));
   const subBtn = el.querySelector('[data-sub]');
   if(subBtn && canBuy) subBtn.addEventListener('click', () => openSubscribe(s));
+  else if(subBtn && free) subBtn.addEventListener('click', () => { if(href) window.open(href, '_blank', 'noopener'); else openContent(s); });
   const cimg = el.querySelector('.cover-img');
   if(cimg) cimg.addEventListener('error', () => cimg.remove());
   return el;
@@ -1115,6 +1175,39 @@ function amountDue(p){
   const o = offer(p);
   return o ? { now: o.now, was: o.was, pct: o.pct } : { now: Number(p.price), was: 0, pct: 0 };
 }
+function parsePhone(raw){
+  let d = String(raw || '').replace(/[٠-٩]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[^\d]/g, '');
+  if(d.startsWith('00')) d = d.slice(2);
+  if(/^01[0125]\d{8}$/.test(d)) return '20' + d.slice(1);       // رقم مصري محلي
+  if(/^201[0125]\d{8}$/.test(d)) return d;                      // مصري بكود الدولة
+  if(d.length >= 10 && d.length <= 15 && !d.startsWith('0')) return d; // رقم دولي
+  return '';
+}
+
+function initBrowserWarn(){
+  const w = document.getElementById('subBrowserWarn');
+  if(!w) return;
+  const ua = navigator.userAgent || '';
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|MicroMessenger|; wv\)/i.test(ua)
+             || (standalone && /MiuiBrowser|XiaoMi/i.test(ua));
+  w.hidden = !inApp;
+  if(!inApp) return;
+  const url = location.href.split('#')[0];
+  const a = document.getElementById('subOpenChrome');
+  if(/Android/i.test(ua)){
+    a.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    a.hidden = false;
+  }else{
+    a.hidden = true;
+  }
+  const cp = document.getElementById('subCopyLink');
+  cp.onclick = async () => {
+    try{ await navigator.clipboard.writeText(url); cp.textContent = 'تم النسخ ✓'; }
+    catch(e){ prompt('انسخ الرابط وافتحه في Chrome', url); }
+  };
+}
+
 function openSubscribe(p){
   currentSub = p;
   const a = amountDue(p);
@@ -1134,6 +1227,10 @@ function openSubscribe(p){
   document.getElementById('subDone').hidden = true;
   document.getElementById('subSend').disabled = false;
   document.getElementById('subCopy').textContent = 'نسخ الرقم';
+  initBrowserWarn();
+  document.getElementById('subWaFallback').hidden = !PAYMENT.receiptWa;
+  document.getElementById('subWaFallback').disabled = false;
+  document.getElementById('subWaStep').hidden = true;
   const paused = PAYMENT.paused === true;
   const pausedBox = document.getElementById('subPaused');
   pausedBox.hidden = !paused;
@@ -1188,6 +1285,14 @@ function showSubDone(){
   const link = currentSub ? safeUrl(currentSub.link) : '';
   open.hidden = !link;
   if(link) open.href = link;
+  const fromBox = document.getElementById('subFromNum');
+  if(PAYMENT.receiptWa){
+    const w = PAYMENT.receiptWa;
+    document.getElementById('subFromNumVal').textContent = /^20\d{10}$/.test(w) ? '0' + w.slice(2) : '+' + w;
+    fromBox.hidden = false;
+  }else{
+    fromBox.hidden = true;
+  }
 }
 document.getElementById('subSend').addEventListener('click', async () => {
   if(PAYMENT.paused === true) return;
@@ -1195,14 +1300,7 @@ document.getElementById('subSend').addEventListener('click', async () => {
   if(!currentSub) return;
   const name = document.getElementById('subName').value.trim();
   const phoneRaw = document.getElementById('subPhone').value.trim();
-  const phoneDigits = (() => {
-    let d = phoneRaw.replace(/[٠-٩]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[^\d]/g, '');
-    if(d.startsWith('00')) d = d.slice(2);
-    if(/^01[0125]\d{8}$/.test(d)) return '20' + d.slice(1);       // رقم مصري محلي
-    if(/^201[0125]\d{8}$/.test(d)) return d;                      // مصري بكود الدولة
-    if(d.length >= 10 && d.length <= 15 && !d.startsWith('0')) return d; // رقم دولي
-    return '';
-  })();
+  const phoneDigits = parsePhone(phoneRaw);
   const file = document.getElementById('subReceipt').files[0];
   if(!name){ say('اكتب اسمك الكامل.', 'bad'); return; }
   if(!phoneDigits){ say('اكتب رقم واتساب صحيح (مثال: 01012345678).', 'bad'); return; }
@@ -1238,6 +1336,192 @@ document.getElementById('subSend').addEventListener('click', async () => {
     btn.disabled = false;
   }
 });
+
+document.getElementById('subWaFallback').addEventListener('click', async () => {
+  if(PAYMENT.paused === true || !currentSub || !PAYMENT.receiptWa) return;
+  const say = (t, cls) => { subStatus.textContent = t; subStatus.className = cls || ''; };
+  const name = document.getElementById('subName').value.trim();
+  const phoneDigits = parsePhone(document.getElementById('subPhone').value.trim());
+  if(!name){ say('اكتب اسمك الكامل.', 'bad'); return; }
+  if(!phoneDigits){ say('اكتب رقم واتساب صحيح (مثال: 01012345678).', 'bad'); return; }
+  if(document.getElementById('subWebsite').value){ showSubDone(); return; }
+  const key = 'fm_sub_' + currentSub.id;
+  let last = 0; try{ last = Number(localStorage.getItem(key)) || 0; }catch(e){}
+  if(Date.now() - last < 10 * 60 * 1000){ say('طلبك للمادة دي وصلنا من شوية. ابعت الإيصال على واتساب لو لسه مبعتّوش.', 'bad'); return; }
+  const btn = document.getElementById('subSend');
+  const alt = document.getElementById('subWaFallback');
+  btn.disabled = true; alt.disabled = true; say('جاري إرسال الطلب…');
+  try{
+    await firebaseReady;
+    await fb.addDoc(fb.collection(db, 'paymentRequests'), {
+      studentName: name.slice(0, 100),
+      studentPhone: phoneDigits,
+      productName: String(currentSub.name || '').slice(0, 120),
+      productId: String(currentSub.id || '').slice(0, 100),
+      receiptVia: 'whatsapp',
+      status: 'pending',
+      createdAt: fb.serverTimestamp()
+    });
+    try{ localStorage.setItem(key, String(Date.now())); }catch(e){}
+    say('');
+    showSubDone();
+    const text = 'أهلاً 👋\nأنا ' + name + '، دفعت اشتراك مادة ' + String(currentSub.name || '') + ' وده إيصال الدفع.';
+    document.getElementById('subWaSend').href = 'https://wa.me/' + PAYMENT.receiptWa + '?text=' + encodeURIComponent(text);
+    document.getElementById('subWaStep').hidden = false;
+  }catch(err){
+    console.error('subscribe (whatsapp receipt) failed', err);
+    say('حصل خطأ أثناء الإرسال — حاول تاني.', 'bad');
+    btn.disabled = false; alt.disabled = false;
+  }
+});
+
+/* ---------- منشورات FullMark ---------- */
+const POST_TYPES = { reminder:'تذكير', dua:'دعاء', ayah:'آية / حديث', faida:'فائدة', study:'نصيحة دراسية', news:'إعلان', quote:'اقتباس' };
+const POST_QUOTE_TYPES = ['dua', 'ayah', 'quote'];
+const FEED_PAGE = 5;
+let feedLast = null, feedDone = false, feedBusy = false, feedLoaded = false;
+const feedShown = new Set();
+function postMs(p){ return p && p.createdAt && p.createdAt.toMillis ? p.createdAt.toMillis() : 0; }
+function postDate(p){
+  try{ const ms = postMs(p); return ms ? new Date(ms).toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' }) : ''; }
+  catch(e){ return ''; }
+}
+function postWhen(p){
+  const ms = postMs(p);
+  if(!ms) return '';
+  const diff = Date.now() - ms, H = 3600000, D = 86400000;
+  const n = v => v.toLocaleString('ar-EG');
+  if(diff < H) return 'منذ قليل';
+  if(diff < D){
+    const h = Math.floor(diff / H);
+    return h === 1 ? 'منذ ساعة' : h === 2 ? 'منذ ساعتين' : h <= 10 ? 'منذ ' + n(h) + ' ساعات' : 'منذ ' + n(h) + ' ساعة';
+  }
+  const d = Math.floor(diff / D);
+  if(d === 1) return 'أمس';
+  if(d === 2) return 'منذ يومين';
+  if(d < 7) return 'منذ ' + n(d) + ' أيام';
+  return postDate(p);
+}
+function postImgSrc(v){
+  v = String(v || '').trim();
+  return (/^data:image\/(jpeg|png|webp);base64,/i.test(v) || /^https:\/\//i.test(v)) ? v : '';
+}
+const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+function flashLabel(btn, label){
+  const old = btn.innerHTML;
+  btn.textContent = label;
+  setTimeout(() => { btn.innerHTML = old; }, 1800);
+}
+async function sharePost(p, btn){
+  const url = location.href.split('#')[0];
+  const text = String(p.text || '').slice(0, 140);
+  try{ if(navigator.share){ await navigator.share({ title: 'FullMark', text, url }); return; } }
+  catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text + '\n' + url); flashLabel(btn, 'تم النسخ'); }catch(e){}
+}
+async function copyPost(p, btn){
+  try{ await navigator.clipboard.writeText(String(p.text || '')); flashLabel(btn, 'تم النسخ'); }catch(e){}
+}
+function postTypeClass(t){ return t === 'study' || t === 'faida' ? 'pt-study' : t === 'news' ? 'pt-news' : ''; }
+function buildPost(p, logoSrc){
+  const el = document.createElement('article');
+  el.className = 'post' + (POST_QUOTE_TYPES.includes(p.type) ? ' quote' : '');
+  const head = document.createElement('div'); head.className = 'post-head';
+  const av = document.createElement('span'); av.className = 'post-av';
+  if(logoSrc){ const li = document.createElement('img'); li.alt = ''; li.src = logoSrc; av.appendChild(li); }
+  const meta = document.createElement('div'); meta.className = 'post-meta';
+  const nm = document.createElement('b'); nm.textContent = 'FullMark';
+  const tm = document.createElement('time'); tm.textContent = postWhen(p); tm.title = postDate(p);
+  if(postMs(p)) tm.dateTime = new Date(postMs(p)).toISOString();
+  meta.append(nm, tm);
+  head.append(av, meta);
+  if(POST_TYPES[p.type]){ const t = document.createElement('span'); t.className = 'post-type ' + postTypeClass(p.type); t.textContent = POST_TYPES[p.type]; head.appendChild(t); }
+  el.appendChild(head);
+  if(p.pinned === true){ const pin = document.createElement('div'); pin.className = 'post-pin'; pin.innerHTML = ICON_PIN + '<span>منشور مثبّت</span>'; el.appendChild(pin); }
+  if(p.text){
+    const tx = document.createElement('div'); tx.className = 'post-text clamp'; tx.textContent = String(p.text).slice(0, 1500);
+    el.appendChild(tx);
+  }
+  const src = postImgSrc(p.image);
+  if(src){
+    const im = document.createElement('img'); im.className = 'post-img'; im.loading = 'lazy'; im.alt = ''; im.src = src;
+    im.addEventListener('click', () => { const lb = document.getElementById('postLightbox'); lb.querySelector('img').src = src; lb.showModal(); });
+    im.addEventListener('error', () => im.remove());
+    el.appendChild(im);
+  }
+  const foot = document.createElement('div'); foot.className = 'post-foot';
+  const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'post-act'; sh.innerHTML = ICON_SHARE + 'مشاركة';
+  sh.addEventListener('click', () => sharePost(p, sh));
+  foot.appendChild(sh);
+  if(p.text){
+    const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'post-act'; cp.innerHTML = ICON_COPY + 'نسخ النص';
+    cp.addEventListener('click', () => copyPost(p, cp));
+    foot.appendChild(cp);
+  }
+  el.appendChild(foot);
+  return el;
+}
+// long posts are folded to 7 lines with a "show more" toggle (only when they really overflow)
+function setupClamp(el){
+  const tx = el.querySelector('.post-text.clamp');
+  if(!tx) return;
+  const run = () => {
+    if(tx.scrollHeight - tx.clientHeight <= 2){ tx.classList.remove('clamp'); return; }
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'post-more'; more.textContent = 'عرض المزيد';
+    more.addEventListener('click', () => {
+      const folded = tx.classList.toggle('clamp');
+      more.textContent = folded ? 'عرض المزيد' : 'عرض أقل';
+    });
+    tx.after(more);
+  };
+  const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  requestAnimationFrame(() => ready.then(run));
+}
+async function loadFeed(more){
+  if(feedBusy || feedDone && more) return;
+  feedBusy = true;
+  try{
+    await firebaseReady;
+    const items = [];
+    if(!more){
+      try{
+        const ps = await fb.getDocs(fb.query(fb.collection(db, 'posts'), fb.where('pinned', '==', true), fb.limit(2)));
+        const pinned = []; ps.forEach(d => pinned.push([d.id, d.data()]));
+        pinned.sort((a, b) => postMs(b[1]) - postMs(a[1]));
+        pinned.forEach(x => { feedShown.add(x[0]); items.push(x); });
+      }catch(e){}
+    }
+    const parts = [fb.collection(db, 'posts'), fb.orderBy('createdAt', 'desc')];
+    if(feedLast) parts.push(fb.startAfter(feedLast));
+    parts.push(fb.limit(FEED_PAGE));
+    const snap = await fb.getDocs(fb.query(...parts));
+    snap.forEach(d => { if(!feedShown.has(d.id)){ feedShown.add(d.id); items.push([d.id, d.data()]); } });
+    if(snap.docs.length) feedLast = snap.docs[snap.docs.length - 1];
+    feedDone = snap.docs.length < FEED_PAGE;
+    const list = document.getElementById('feedList');
+    const logoEl = document.querySelector('.brand-seal img');
+    const logoSrc = logoEl ? logoEl.src : '';
+    document.getElementById('feed').hidden = false;
+    items.forEach(x => { const el = buildPost(x[1], logoSrc); list.appendChild(el); setupClamp(el); });
+    document.getElementById('feed').hidden = list.children.length === 0;
+    document.getElementById('feedMore').hidden = feedDone;
+  }catch(e){
+    console.warn('FullMark feed unavailable:', e && e.message);
+  }finally{ feedBusy = false; }
+}
+document.getElementById('feedMore').addEventListener('click', () => loadFeed(true));
+document.getElementById('postLightbox').addEventListener('click', e => { e.currentTarget.close(); });
+(function(){
+  const sentinel = document.getElementById('feedSentinel');
+  if(!sentinel) return;
+  const start = () => { if(!feedLoaded){ feedLoaded = true; loadFeed(false); } };
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); start(); } }, { rootMargin: '600px' });
+    io.observe(sentinel);
+  }else{ setTimeout(start, 3000); }
+})();
 
 let currentSubject = null;
 const rpToggle = document.getElementById('reportToggle');
@@ -1292,9 +1576,14 @@ function openContent(s){
   document.getElementById('dlgTrust').innerHTML = trustHtml(s);
   currentSubject = s;
   resetReport(s);
-  document.getElementById('dlgFoot').innerHTML = Number(s.price) > 0 ? `${priceHtml(s)}<button type="button" class="btn-buy" id="dlgSub">اشتراك</button>` : '';
+  const freeHref = isFree(s) ? safeUrl(s.link) : '';
+  document.getElementById('dlgFoot').innerHTML = Number(s.price) > 0
+    ? `${priceHtml(s)}<button type="button" class="btn-buy" id="dlgSub">اشتراك</button>`
+    : (isFree(s) ? `${priceHtml(s)}${freeHref ? '<button type="button" class="btn-buy" id="dlgFree">افتح مجاناً</button>' : ''}` : '');
   const dlgSub = document.getElementById('dlgSub');
   if(dlgSub) dlgSub.addEventListener('click', () => { dlg.close(); openSubscribe(s); });
+  const dlgFree = document.getElementById('dlgFree');
+  if(dlgFree) dlgFree.addEventListener('click', () => { window.open(freeHref, '_blank', 'noopener'); });
   dlg.showModal();
   if(currentFaculty && s.id) history.replaceState(null, '', '#' + currentFaculty.id + '/' + s.id);
 }
@@ -1391,6 +1680,7 @@ gsearch.addEventListener('input', () => {
 
 function renderShowcase(){
   const sec = document.getElementById('showcase');
+  if(!sec) return;
   sec.hidden = true;
   if(!ALL_PRODUCTS) return;
   const byId = id => FACULTIES.find(f => f.id === id);
